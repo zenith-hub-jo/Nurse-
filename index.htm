@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>الدليل التمريضي السريري لتغذية الحامل النباتية | Clinical Nursing Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata + pure warm card) */
+      --background: #faf6ef;
+      --surface-card: #fcf9f4;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+
+      --secondary: #2d5f6b;
+      --on-secondary: #ffffff;
+      --secondary-container: #dcebef;
+      --on-secondary-container: #1b424b;
+
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f9dedc;
+      --on-error-container: #7a1c1b;
+
+      --positive: #2d6a4f;
+      --warning: #9c6218;
+      --focus: #366948;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #2d5f6b;
+      --data-4: #a85438;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans Arabic', 'Literata', serif;
+      --font-body: 'Noto Sans Arabic', 'Nunito Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Geist Mono', monospace;
+      --font-mono-en: 'Geist Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Radii & borders */
+      --rounded-sm: 0.375rem;
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-strong: 1px solid rgb(115 120 114 / 0.45);
+      --focus-glow: 0 0 0 3px rgb(54 105 72 / 0.28);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    [lang="ar"] * {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    [lang="en"] {
+      --font-headline: 'Literata', 'Noto Sans Arabic', serif;
+      --font-body: 'Nunito Sans', 'Noto Sans Arabic', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans Arabic', monospace;
+    }
+
+    [lang="en"] .kicker,
+    [lang="en"] .mono-label,
+    [lang="en"] th {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* App Shell */
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .app-shell * {
+      min-width: 0;
+    }
+
+    /* Header */
+    .app-header {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex: 1 1 320px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .lang-toggle:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* Canopy Care Continuum Strip */
+    .care-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .care-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .care-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .care-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .care-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .care-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Top Navigation Tabs */
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-align: center;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Section / Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: panelFadeIn var(--dur-long) var(--ease-out);
+    }
+
+    .tab-panel.is-active {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.35;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+    }
+
+    .card-loam {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-leaf-highlight,
+    .card-loam.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 0;
+    }
+
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .card.is-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    /* Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-teal {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .btn-teal:hover {
+      background-color: var(--on-secondary-container);
+    }
+
+    .btn-pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-sm);
+      border: 0;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .pill-btn.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .pill-btn.is-teal-selected {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-green {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-teal {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .badge-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .badge-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Checklists */
+    .check-group {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .check-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-item:hover {
+      background-color: var(--surface-container);
+    }
+
+    .check-item.is-checked {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .check-item.is-flag-checked {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-text {
+      display: grid;
+      gap: var(--space-2xs);
+    }
+
+    .check-title {
+      font-weight: 700;
+    }
+
+    .check-sub {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    .check-item.is-checked .check-sub {
+      color: var(--on-primary-container);
+    }
+
+    .check-item.is-flag-checked .check-sub {
+      color: var(--on-tertiary-container);
+    }
+
+    /* Stat Readout */
+    .stat-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-fill.is-teal {
+      background-color: var(--secondary);
+    }
+
+    /* Alert Boxes */
+    .alert-card {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .alert-warning {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .alert-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .alert-teal {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    /* Nutrient Cards */
+    .nutrient-card {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .nutrient-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .nutrient-target {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      white-space: nowrap;
+    }
+
+    .nutrient-sources {
+      margin: 0;
+      padding-inline-start: 1.2rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-2xs);
+    }
+
+    .nutrient-note {
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    /* Quiz Cards */
+    .quiz-card {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-feedback.is-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .quiz-feedback.is-wrong {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Plate Builder */
+    .plate-visual-wrap {
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .plate-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+
+    .food-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .food-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background-color: var(--surface-card);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .food-chip:hover {
+      background-color: var(--surface-container);
+    }
+
+    .food-chip.is-active-green {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .food-chip.is-active-ochre {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .food-chip.is-active-teal {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .food-chip.is-active-warn {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+    }
+
+    thead th {
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+
+    label.field-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-strong);
+      background-color: var(--surface-card);
+      color: var(--on-surface);
+    }
+
+    .select-input {
+      padding-inline-end: 2.25rem;
+    }
+
+    .textarea-input {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    /* Chat / Q&A */
+    .chat-box {
+      display: grid;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .chat-bubble {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      max-width: 68ch;
+    }
+
+    .chat-bubble.is-user {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      justify-self: start;
+    }
+
+    .chat-bubble.is-assistant {
+      background-color: var(--surface-card);
+      color: var(--on-surface);
+      border: var(--border-soft);
+      justify-self: stretch;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--outline-variant);
+      border: 0;
+      margin: var(--space-md) 0;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      padding: var(--space-md) 0 var(--space-xl) 0;
+    }
+
+    @media (max-width: 860px) {
+      .split-grid,
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+      }
+      .card,
+      .card-loam,
+      .app-header {
+        padding: var(--space-md);
+      }
+      .tab-btn {
+        flex: 1 1 46%;
+        font-size: 0.88rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="kicker" id="ui-kicker"></span>
+            <h1 id="ui-title"></h1>
+            <p class="subtitle" id="ui-subtitle"></p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="lang-toggle" id="lang-toggle-btn" onclick="toggleLanguage()">
+            <i data-lucide="languages" aria-hidden="true"></i>
+            <span id="ui-lang-label"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Canopy Care Continuum Strip -->
+      <div class="care-strip" id="care-strip"></div>
+    </header>
+
+    <!-- Primary Top Navigation Tabs -->
+    <nav class="tab-nav" role="tablist" id="main-tablist"></nav>
+
+    <!-- Tab 1: Nutritional Assessment -->
+    <section id="panel-assessment" class="tab-panel" role="tabpanel" aria-labelledby="tab-assessment"></section>
+
+    <!-- Tab 2: Nine Essential Nutrients -->
+    <section id="panel-nutrients" class="tab-panel" role="tabpanel" aria-labelledby="tab-nutrients"></section>
+
+    <!-- Tab 3: Myth or Fact -->
+    <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-quiz"></section>
+
+    <!-- Tab 4: Build Your Plate -->
+    <section id="panel-plate" class="tab-panel" role="tabpanel" aria-labelledby="tab-plate"></section>
+
+    <!-- Tab 5: Teach-Back, Referral & Evaluation -->
+    <section id="panel-clinical" class="tab-panel" role="tabpanel" aria-labelledby="tab-clinical"></section>
+
+    <!-- Tab 6: Patient Portal -->
+    <section id="panel-patient" class="tab-panel" role="tabpanel" aria-labelledby="tab-patient">
+      <div class="section-head">
+        <div>
+          <h2 id="patient-heading"></h2>
+          <p class="section-desc" id="patient-desc"></p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <!-- (a) Q&A Assistant -->
+        <div class="card" style="display: grid; gap: var(--space-md);">
+          <h3 id="patient-qa-title" style="margin: 0;"></h3>
+          <div>
+            <span class="kicker" id="patient-quick-kicker"></span>
+            <div class="food-chip-grid" id="patient-quick-chips"></div>
+          </div>
+
+          <div class="chat-box" id="patient-chat-box"></div>
+
+          <form onsubmit="submitCustomQuestion(event)" class="form-grid">
+            <div class="form-row">
+              <div class="field-group">
+                <label class="field-label" id="patient-q-label" for="patient-question-input"></label>
+                <input type="text" id="patient-question-input" class="text-input">
+              </div>
+              <button type="submit" class="btn btn-primary" id="patient-q-submit"></button>
+              <button type="button" class="btn btn-secondary" id="patient-q-clear" onclick="clearPatientChat(this)" style="display: none;"></button>
+            </div>
+            <div id="patient-qa-error" style="color: var(--error); font-weight: 600;"></div>
+          </form>
+          <p id="patient-qa-note" style="margin: 0; font-size: 0.85rem; color: var(--on-surface-variant);"></p>
+        </div>
+
+        <!-- (b) Clinician Inquiry & Referral Request -->
+        <div class="card-loam" style="display: grid; gap: var(--space-md);">
+          <h3 id="patient-inq-title" style="margin: 0;"></h3>
+          <form onsubmit="submitInquiryForm(event)" class="form-grid">
+            <div class="field-group">
+              <label class="field-label" id="lbl-inq-name" for="inq-name"></label>
+              <input type="text" id="inq-name" class="text-input">
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label class="field-label" id="lbl-inq-week" for="inq-week"></label>
+                <input type="number" id="inq-week" class="text-input" min="1" max="42" value="16">
+              </div>
+              <div class="field-group">
+                <label class="field-label" id="lbl-inq-diet" for="inq-diet"></label>
+                <select id="inq-diet" class="select-input"></select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" id="lbl-inq-topic" for="inq-topic"></label>
+              <select id="inq-topic" class="select-input"></select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" id="lbl-inq-msg" for="inq-msg"></label>
+              <textarea id="inq-msg" class="textarea-input"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-teal" id="btn-inq-submit"></button>
+          </form>
+
+          <div id="inq-status"></div>
+          <div id="patient-requests-wrap" style="display: grid; gap: var(--space-sm);"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note" id="ui-footer"></footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ===========================
+       1. APPLICATION STATE
+       =========================== */
+    let appState = {
+      lang: 'ar',
+      activeTab: 'assessment',
+      assessment: {
+        dietType: 'vegan',
+        checks: {
+          protein_all_meals: false,
+          avoid_vegan_cheese_trap: false,
+          iron_vit_c: false,
+          avoid_tea_coffee: false,
+          supp_folic: false,
+          supp_vit_d: false,
+          supp_b12: false,
+          supp_iodine: false,
+          supp_omega3: false,
+          supp_calcium: false,
+          supp_choline: false
+        },
+        flags: {
+          anaemia: false,
+          low_b12: false,
+          bariatric: false,
+          thyroid_meds: false,
+          gestational_diabetes: false,
+          twins_or_teen: false
+        }
+      },
+      nutrientsFilter: 'all',
+      quizAnswers: {},
+      plate: {
+        preset: 'vegan',
+        veggie: ['spinach', 'peppers'],
+        protein: ['tofu', 'lentils'],
+        carbFat: ['wholemeal', 'tahini'],
+        drink: 'water_citrus'
+      },
+      teachBackRevealed: {},
+      evalScores: {
+        c1: true,
+        c2: true,
+        c3: true,
+        c4: true,
+        c5: true
+      },
+      evalNotes: '',
+      patientChat: [],
+      patientRequests: []
+    };
+
+    /* ===========================
+       2. BILINGUAL CONTENT DATA
+       =========================== */
+    const UI_TEXT = {
+      ar: {
+        kicker: `التمريض السريري لرعاية الأمومة · ممارسات محو الأمية الصحية`,
+        title: `الدليل التمريضي السريري لتغذية الحامل النباتية`,
+        subtitle: `أداة دعم سريري وتثقيف صحي للحوامل اللواتي يتبعن نظاماً نباتياً أو نباتياً صرفاً (فيغان)، مُصممة وفق المعايير العالمية لرعاية ما قبل الولادة والتواصل الصحي الواضح.`,
+        langBtn: `English`,
+        stripLabel: `مسار الرعاية التغذوية للحامل:`,
+        stripSteps: [
+          { text: `ما قبل الحمل: الفوليك 400 مكغ`, type: `prep` },
+          { text: `الثلث الأول: تثبيت المكملات`, type: `prep` },
+          { text: `الثلث الثاني: تعزيز البروتين والحديد`, type: `peak` },
+          { text: `الثلث الثالث: الكالسيوم 1500 ملغ والوقاية من فقر الدم`, type: `peak` }
+        ],
+        tabs: [
+          { id: 'assessment', label: `التقييم التغذوي`, icon: `clipboard-check` },
+          { id: 'nutrients', label: `العناصر التسعة`, icon: `sparkles` },
+          { id: 'quiz', label: `حقيقة أم خرافة`, icon: `help-circle` },
+          { id: 'plate', label: `صمّم طبقك`, icon: `utensils` },
+          { id: 'clinical', label: `إعادة الشرح والإحالة ومعايير التقييم`, icon: `stethoscope` },
+          { id: 'patient', label: `ركن المريضة`, icon: `heart-handshake` }
+        ],
+        footer: `محتوى سريري وتثقيفي مستند إلى إرشادات هيئة الخدمات الصحية الأيرلندية (HSE)، ومنظمة الصحة العالمية (WHO eLENA)، وحقيبة الاحتياطات الشاملة لمحو الأمية الصحية (AHRQ الإصدار الثالث).`
+      },
+      en: {
+        kicker: `Maternal Clinical Nursing · Health Literacy Universal Precautions`,
+        title: `Clinical Nursing Guide: Vegetarian & Vegan Nutrition in Pregnancy`,
+        subtitle: `An evidence-based clinical screening and patient education tool for pregnant women following vegetarian or vegan diets, built for antenatal care clarity.`,
+        langBtn: `العربية`,
+        stripLabel: `Antenatal Nutrition Continuum:`,
+        stripSteps: [
+          { text: `Preconception: Folic Acid 400 mcg`, type: `prep` },
+          { text: `T1: Core Supplements`, type: `prep` },
+          { text: `T2: Protein & Iron Synergy`, type: `peak` },
+          { text: `T3: Calcium 1,500 mg & Anaemia Prevention`, type: `peak` }
+        ],
+        tabs: [
+          { id: 'assessment', label: `Nutritional Assessment`, icon: `clipboard-check` },
+          { id: 'nutrients', label: `Nine Essential Nutrients`, icon: `sparkles` },
+          { id: 'quiz', label: `Myth or Fact`, icon: `help-circle` },
+          { id: 'plate', label: `Build Your Plate`, icon: `utensils` },
+          { id: 'clinical', label: `Teach-Back, Referral & Evaluation`, icon: `stethoscope` },
+          { id: 'patient', label: `Patient Portal`, icon: `heart-handshake` }
+        ],
+        footer: `Clinical and educational content grounded in Health Service Executive (HSE) guidance, World Health Organization (WHO eLENA), and AHRQ Health Literacy Universal Precautions Toolkit (3rd Edition).`
+      }
+    };
+
+    const ASSESSMENT_DATA = {
+      ar: {
+        heading: `التقييم التغذوي السريري (قائمة فحص الممرضة)`,
+        desc: `استخدمي هذه القائمة أثناء الزيارة الروتينية لرعاية الحامل لتحديد النمط الغذائي، وفجوات المكملات، ومحفزات الإحالة الطبية الفورية.`,
+        dietLabel: `النمط الغذائي المتبع:`,
+        dietVegan: `نباتي صرف (Vegan - دون منتجات حيوانية)`,
+        dietVegetarian: `نباتي (Vegetarian - يشمل البيض والألبان)`,
+        groups: [
+          {
+            title: `1. البروتين وجودة الوجبات`,
+            items: [
+              { id: `protein_all_meals`, title: `تتناول مصدراً للبروتين في كل وجبة رئيسية ووجبة خفيفة`, sub: `مثل التوفو، التمبيه، الإدامامي، حليب الصويا المدعم، العدس، الحمص، الفول، المكسرات، أو البيض والألبان للنباتيات.` },
+              { id: `avoid_vegan_cheese_trap`, title: `تدرك أن معظم بدائل الأجبان النباتية لا تحتوي على البروتين`, sub: `توجيه المريضة لاختيار حليب الصويا المدعم أو التوفو بدلاً من الاعتماد على الجبن النباتي كمصدر بروتين.` }
+            ]
+          },
+          {
+            title: `2. امتصاص الحديد والعوامل المؤثرة`,
+            items: [
+              { id: `iron_vit_c`, title: `تدمج مصادر الحديد النباتي مع فيتامين C لتعزيز الامتصاص`, sub: `الحديد النباتي أصعب امتصاصاً؛ تناول الكيوي أو الفليفلة أو التوت أو البرتقال مع البقوليات والسبانخ يرفع الامتصاص.` },
+              { id: `avoid_tea_coffee`, title: `تتجنب شرب الشاي أو القهوة مع الوجبات أو المكملات الغنية بالحديد`, sub: `الفاصل الزمني الآمن يحمي من ضعف امتصاص الحديد والوقاية من فقر الدم أسهل من علاجه.` }
+            ]
+          },
+          {
+            title: `3. مراجعة المكملات الغذائية اليومية`,
+            items: [
+              { id: `supp_folic`, title: `حمض الفوليك بجرعة 400 ميكروغرام يومياً`, sub: `ضروري لنمو الأنبوب العصبي للجنين منذ التخطيط للحمل وحتى الأسبوع 12 وبعده وفق الإرشاد.` },
+              { id: `supp_vit_d`, title: `فيتامين د3 بجرعة 15 ميكروغرام (600 وحدة دولية) يومياً`, sub: `معظم الفيتامينات المتعددة للحوامل توفر 10 ميكروغرام فقط؛ على النباتيات الصرف التأكد من أن د3 غير حيواني المصدر.` },
+              { id: `supp_b12`, title: `فيتامين ب12 بجرعة 10 ميكروغرام يومياً للفيغان + أطعمة مدعمة`, sub: `مطلوب يومياً للفيغان حتى لو كانت تتناول فيتامينات متعددة، مع حليب الصويا أو رقائق الخميرة المدعمة مرتين يومياً.` },
+              { id: `supp_iodine`, title: `اليود ضمن الفيتامين المتعدد (120–150 ميكروغرام) أو حليب نباتي مدعم`, sub: `أساسي لتطور الغدة الدرقية ودماغ الجنين.` },
+              { id: `supp_omega3`, title: `مكمل أوميغا-3 (EPA و DHA) مستخلص من الطحالب`, sub: `مصادر ALA النباتية (كالجوز وبذور الكتان) أصعب امتصاصاً؛ الطحالب هي المصدر النباتي المباشر لـ EPA/DHA.` },
+              { id: `supp_calcium`, title: `تحقيق هدف الكالسيوم (1500 ملغ يومياً / 2–3 حصص غنية بالكالسيوم)`, sub: `أو 3–5 حصص يومياً في حال الحمل بتوأم، أو حمل المراهقات، أو بعد جراحات السمنة.` },
+              { id: `supp_choline`, title: `مصادر غذائية غنية بالكولين (لغيابه عن معظم الفيتامينات المتعددة)`, sub: `البيض للنباتيات، أو الإدامامي، البروكلي، البازلاء، فطر شيتاكي، القرنبيط، والفاصولياء البيضاء/البينتو.` }
+            ]
+          }
+        ],
+        flagsTitle: `4. مؤشرات الخطورة السريرية ومحفزات الإحالة`,
+        flags: [
+          { id: `anaemia`, title: `اشتباه أو تاريخ فقر الدم بعوز الحديد (تعب شديد، شحوب، انخفاض الهيموغلوبين)`, sub: `إحالة للطبيب لتقييم الحديد وتوصية زيادة الألياف والسوائل للوقاية من الإمساك.` },
+          { id: `low_b12`, title: `انخفاض فيتامين ب12 قبل الحمل أو غياب المكمل عند النباتية الصرف`, sub: `احتمال الحاجة لحقن ب12 كل 3 أشهر مع متابعة مخبرية.` },
+          { id: `bariatric`, title: `تاريخ جراحة سمنة (تكميم أو تحويل مسار)`, sub: `رفع حصص الكالسيوم إلى 3–5 حصص يومياً وتقييم حقن ب12 كل 3 أشهر.` },
+          { id: `thyroid_meds`, title: `تتناول دواءً للغدة الدرقية`, sub: `توثيق وإبلاغ الطبيب/القابلة لتنسيق جرعة اليود والدواء.` },
+          { id: `gestational_diabetes`, title: `تشخيص أو اشتباه بسكري الحمل`, sub: `الحد من الفواكه المجففة (المشمش، التين، القراصيا) والتركيز على التوفو والخضار الورقية.` },
+          { id: `twins_or_teen`, title: `حمل بتوأم أو عمر الحامل أقل من 20 عاماً (مراهقة)`, sub: `رفع توصية الكالسيوم إلى 3–5 حصص يومياً وإحالة لأخصائية تغذية علاجية.` }
+        ],
+        statusComplete: `تغطية تغذوية مكتملة (جاهزة للمتابعة الروتينية)`,
+        statusPartial: `تغطية جزئية — توجد فجوات تحتاج تثقيفاً ومتابعة`,
+        statusAlert: `تنبيه إحالة سريرية — راجعي التوصيات الفورية`,
+        scoreLabel: `بنود التغطية المستوفاة`,
+        exportBtn: `تصدير ملخص التقييم (.txt)`,
+        resetBtn: `إعادة ضبط القائمة`,
+        resetConfirm: `اضغطي مرة أخرى للتأكيد`,
+        recsHeading: `التوصيات التمريضية الفورية`
+      },
+      en: {
+        heading: `Clinical Nutritional Assessment (Nurse Checklist)`,
+        desc: `Use this structured screening checklist during antenatal visits to identify dietary pattern, supplement gaps, and urgent clinical referral triggers.`,
+        dietLabel: `Dietary Pattern:`,
+        dietVegan: `Vegan (No animal products)`,
+        dietVegetarian: `Vegetarian (Includes eggs & dairy)`,
+        groups: [
+          {
+            title: `1. Protein & Meal Quality`,
+            items: [
+              { id: `protein_all_meals`, title: `Includes a protein source at every meal and snack`, sub: `Tofu, tempeh, edamame, fortified soya milk/yogurt, lentils, peas, beans, chickpeas, nuts/seeds, or eggs & dairy if vegetarian.` },
+              { id: `avoid_vegan_cheese_trap`, title: `Understands most plant-based cheese alternatives contain no protein`, sub: `Guide patient toward fortified soya milk, calcium-set tofu, or pulses instead of vegan cheese for protein.` }
+            ]
+          },
+          {
+            title: `2. Iron Absorption Enhancers & Inhibitors`,
+            items: [
+              { id: `iron_vit_c`, title: `Pairs plant iron sources with Vitamin C foods`, sub: `Vegetarian iron is harder to absorb; kiwis, peppers, berries, and oranges boost absorption.` },
+              { id: `avoid_tea_coffee`, title: `Avoids tea or coffee with iron-rich meals or supplements`, sub: `Preventing iron-deficiency anaemia is easier than treating it.` }
+            ]
+          },
+          {
+            title: `3. Daily Supplementation Review`,
+            items: [
+              { id: `supp_folic`, title: `Folic acid 400 mcg daily`, sub: `Essential for neural tube development; start when planning until 12 weeks and continue as advised.` },
+              { id: `supp_vit_d`, title: `Vitamin D3 15 mcg (600 IU) daily`, sub: `Most pregnancy multivitamins only provide 10 mcg (400 IU); vegans must verify vegan-suitable D3 on label.` },
+              { id: `supp_b12`, title: `Vitamin B12 10 mcg daily (for vegans) + fortified foods`, sub: `Vegans usually need 10 mcg daily even alongside a pregnancy multivitamin, plus fortified soya milk, cereals, spreads, or yeast flakes twice daily.` },
+              { id: `supp_iodine`, title: `Iodine 120–150 mcg in multivitamin or fortified plant milk`, sub: `Supports fetal thyroid and brain development.` },
+              { id: `supp_omega3`, title: `Algae-based Omega-3 (EPA & DHA) supplement`, sub: `Plant ALA (walnuts, flaxseeds, chia) is harder to absorb; algae provides direct vegan EPA/DHA.` },
+              { id: `supp_calcium`, title: `Meets Calcium target (1,500 mg/day via 2–3 calcium-rich servings)`, sub: `Increase to 3–5 servings/day for twin pregnancy, teenagers, or post-bariatric surgery.` },
+              { id: `supp_choline`, title: `Includes dietary Choline sources (absent in most multivitamins)`, sub: `Eggs (if vegetarian), edamame, broccoli, Brussels sprouts, green peas, shiitake mushrooms, cauliflower, navy/pinto beans.` }
+            ]
+          }
+        ],
+        flagsTitle: `4. Clinical Risk Flags & Referral Triggers`,
+        flags: [
+          { id: `anaemia`, title: `Suspected or diagnosed iron-deficiency anaemia`, sub: `Refer to GP/obstetrician for iron dose; advise extra fibre and fluids to prevent constipation.` },
+          { id: `low_b12`, title: `Low pre-pregnancy B12 or unsupplemented vegan diet`, sub: `Evaluate need for 3-monthly B12 injections and lab monitoring.` },
+          { id: `bariatric`, title: `History of bariatric surgery for weight loss`, sub: `Requires 3–5 calcium servings/day and potential 3-monthly B12 injections.` },
+          { id: `thyroid_meds`, title: `Taking thyroid medication`, sub: `Inform obstetrician/midwife to coordinate iodine intake and thyroid therapy.` },
+          { id: `gestational_diabetes`, title: `Gestational diabetes`, sub: `Limit dried fruits (apricots, figs, prunes); prioritize dark leafy greens and calcium-set tofu.` },
+          { id: `twins_or_teen`, title: `Twin pregnancy or teenage pregnancy`, sub: `Increase calcium-rich servings to 3–5 per day and arrange dietitian follow-up.` }
+        ],
+        statusComplete: `Comprehensive Coverage (Routine Follow-Up)`,
+        statusPartial: `Partial Coverage — Counseling Gaps Identified`,
+        statusAlert: `Clinical Referral Triggered — Review Immediate Actions`,
+        scoreLabel: `Core Items Covered`,
+        exportBtn: `Export Clinical Summary (.txt)`,
+        resetBtn: `Reset Checklist`,
+        resetConfirm: `Click again to confirm`,
+        recsHeading: `Dynamic Nursing Recommendations`
+      }
+    };
+
+    const NUTRIENTS_DATA = [
+      {
+        id: 'protein',
+        category: 'food',
+        veganPriority: false,
+        ar: {
+          name: `1. البروتين (Protein)`,
+          target: `في كل وجبة رئيسية وخفيفة`,
+          role: `أساسي لنمو الجنين وبناء الأنسجة خلال الحمل.`,
+          sources: [`التوفو والتمبيه والإدامامي`, `حليب ولبن الصويا المدعم`, `العدس والبازلاء والفاصولياء والحمص`, `المكسرات والبذور وزبدة المكسرات`, `البيض والألبان يومياً (للنباتيات غير الصرف)`],
+          note: `تنبيه سريري: معظم بدائل الأجبان النباتية لا تحتوي على البروتين.`
+        },
+        en: {
+          name: `1. Protein`,
+          target: `Every meal & snack`,
+          role: `Vital for maternal health and fetal tissue growth throughout pregnancy.`,
+          sources: [`Tofu, tempeh, edamame`, `Fortified soya milk and soya yogurt`, `Lentils, peas, beans, chickpeas`, `Nuts, seeds, and nut butters`, `Eggs, milk, cheese, yogurt daily (if lacto-ovo)`],
+          note: `Clinical Pearl: Most plant-based cheese alternatives do not contain protein.`
+        }
+      },
+      {
+        id: 'iron',
+        category: 'food',
+        veganPriority: true,
+        ar: {
+          name: `2. الحديد (Iron)`,
+          target: `وقاية من فقر الدم`,
+          role: `تكوين خلايا دم إضافية، نمو الجنين، وبناء مخزون حديد يكفي الطفل لأول 6 أشهر.`,
+          sources: [`البقوليات (فاصولياء، بازلاء، عدس) والتوفو`, `الخضار الداكنة كالبروكلي والسبانخ`, `خبز القمح الكامل وحبوب الإفطار المدعمة`, `المشمش المجفف والبيض (إن وُجد)`],
+          note: `الحديد النباتي أصعب امتصاصاً: أضيفي فيتامين C (كيوي، فليفلة، برتقال) وتجنبي الشاي والقهوة مع الوجبة.`
+        },
+        en: {
+          name: `2. Iron`,
+          target: `Prevent anaemia`,
+          role: `Produces extra blood cells, supports fetal growth, and builds infant stores for first 6 months.`,
+          sources: [`Pulses (beans, peas, lentils) and tofu`, `Dark green vegetables (broccoli, spinach)`, `Wholemeal bread and iron-fortified cereals`, `Dried apricots and eggs (if vegetarian)`],
+          note: `Boost non-heme iron absorption with Vitamin C (kiwis, peppers, berries, oranges); avoid tea or coffee with meals.`
+        }
+      },
+      {
+        id: 'folic',
+        category: 'supplement',
+        veganPriority: false,
+        ar: {
+          name: `3. حمض الفوليك (Folic Acid)`,
+          target: `400 مكغ يومياً`,
+          role: `ضروري لنمو الأنبوب العصبي السليم للجنين والوقاية من تشوهاته.`,
+          sources: [`مكمل حمض الفوليك 400 ميكروغرام يومياً`, `يبدأ من التخطيط للحمل وحتى الأسبوع 12 ويُستمر به حسب التوجيه الطبي`],
+          note: `تذكرة واضحة للمريضة: الغذاء وحده لا يغني عن المكمل اليومي في الأشهر الأولى.`
+        },
+        en: {
+          name: `3. Folic Acid`,
+          target: `400 mcg / day`,
+          role: `Essential for healthy neural tube development in early pregnancy.`,
+          sources: [`Daily 400 mcg folic acid supplement`, `Take when trying for a baby through week 12, and continue as advised`],
+          note: `Clear dosing reminder: Dietary folate alone does not replace the daily 400 mcg supplement.`
+        }
+      },
+      {
+        id: 'vitd',
+        category: 'supplement',
+        veganPriority: true,
+        ar: {
+          name: `4. فيتامين د3 (Vitamin D3)`,
+          target: `15 مكغ (600 وحدة) يومياً`,
+          role: `يحافظ على صحة عظام الأم ونمو عظام الجنين خاصة عند قلة التعرض المباشر للشمس.`,
+          sources: [`مكمل يومي يحتوي 15 ميكروغرام (600 وحدة دولية) من د3`, `مشروبات نباتية مدعمة، أجبان/ألبان مدعمة، حبوب إفطار وخبز مدعم`],
+          note: `انتبهي: معظم الفيتامينات المتعددة توفر 10 ميكروغرام (400 وحدة) فقط؛ وعلى الفيغان فحص الملصق لضمان خلوه من المصادر الحيوانية.`
+        },
+        en: {
+          name: `4. Vitamin D3`,
+          target: `15 mcg (600 IU) / day`,
+          role: `Supports bone health when sunlight exposure is insufficient.`,
+          sources: [`Daily 15 mcg (600 IU) Vitamin D3 supplement`, `Fortified plant-based drinks, spreads, breads, breakfast cereals, or dairy`],
+          note: `Most pregnancy multivitamins contain only 10 mcg (400 IU). Vegans must verify plant/lichen-sourced D3 on the label.`
+        }
+      },
+      {
+        id: 'b12',
+        category: 'supplement',
+        veganPriority: true,
+        ar: {
+          name: `5. فيتامين ب12 (Vitamin B12)`,
+          target: `10 مكغ يومياً (للفيغان)`,
+          role: `ضروري للطاقة، الاستفادة من الحديد، وظائف الدماغ، وصحة الجهاز العصبي للجنين.`,
+          sources: [`مكمل ب12 بجرعة 10 ميكروغرام يومياً للنباتيات الصرف`, `حليب نباتي مدعم، حبوب إفطار مدعمة، رقائق الخميرة المدعمة مرتين يومياً`, `الألبان والبيض (للنباتيات غير الصرف)`],
+          note: `غير موجود طبيعياً في النباتات! انخفاض ب12 سابقاً أو جراحة السمنة قد تستدعي حقناً كل 3 أشهر.`
+        },
+        en: {
+          name: `5. Vitamin B12`,
+          target: `10 mcg / day (Vegans)`,
+          role: `Essential for energy, iron utilization, brain function, and fetal nervous system.`,
+          sources: [`10 mcg daily B12 supplement for vegans (even on a multivitamin)`, `Fortified plant drinks, cereals, spreads, and yeast flakes twice daily`, `Dairy and eggs (for lacto-ovo vegetarians)`],
+          note: `Not naturally present in plant foods. Pre-pregnancy deficiency or bariatric surgery may require 3-monthly injections.`
+        }
+      },
+      {
+        id: 'iodine',
+        category: 'supplement',
+        veganPriority: true,
+        ar: {
+          name: `6. اليود (Iodine)`,
+          target: `120–150 مكغ يومياً`,
+          role: `أساسي لتطور الغدة الدرقية ونمو دماغ الجنين.`,
+          sources: [`مكمل حمل متعدد الفيتامينات يوفر 120–150 ميكروغرام يود`, `بدائل الحليب النباتي المدعمة باليود (للفيغان)`, `الحليب واللبن (للنباتيات)`],
+          note: `تحذير سريري: يجب إبلاغ الطبيب أو القابلة إذا كانت الحامل تتناول أدوية للغدة الدرقية.`
+        },
+        en: {
+          name: `6. Iodine`,
+          target: `120–150 mcg / day`,
+          role: `Critical for fetal thyroid function and brain development.`,
+          sources: [`Pregnancy multivitamin providing 120–150 mcg iodine`, `Iodine-fortified plant-based milk substitutes (if vegan)`, `Milk and yogurt (if dairy included)`],
+          note: `Clinical Alert: Always inform doctor or midwife if taking thyroid medication.`
+        }
+      },
+      {
+        id: 'calcium',
+        category: 'food',
+        veganPriority: true,
+        ar: {
+          name: `7. الكالسيوم (Calcium)`,
+          target: `1500 ملغ يومياً`,
+          role: `بناء عظام وأسنان الجنين دون استنزاف مخزون الأم.`,
+          sources: [`حليب الصويا غير المحلى المدعم بالكالسيوم (2–3 حصص يومياً)`, `التوفو المُثبّت بالكالسيوم والكرنب (الكيل) والسبانخ`, `بذور السمسم والطحينة (الحمص)، والبقوليات والخبز المدعم`, `الفواكه المجففة كالتين والمشمش (تُحدّ في سكري الحمل)`],
+          note: `تُرفع الكمية إلى 3–5 حصص يومياً في حالة التوأم أو المراهقات أو بعد جراحة السمنة.`
+        },
+        en: {
+          name: `7. Calcium`,
+          target: `1,500 mg / day`,
+          role: `Builds baby's bones and teeth while protecting maternal bone density.`,
+          sources: [`2–3 daily servings of fortified unsweetened plant drinks or dairy`, `Calcium-set tofu, kale, spinach, pulses, fortified bread`, `Sesame seeds and tahini (hummus)`, `Dried figs, apricots, prunes (limit if gestational diabetes)`],
+          note: `Increase to 3–5 calcium-rich servings/day if expecting twins, a teenager, or post-bariatric surgery.`
+        }
+      },
+      {
+        id: 'omega3',
+        category: 'supplement',
+        veganPriority: true,
+        ar: {
+          name: `8. أوميغا-3 (Omega-3 EPA & DHA)`,
+          target: `مكمل من الطحالب يومياً`,
+          role: `نمو دماغ الجنين والجهاز العصبي وشبكية العين.`,
+          sources: [`مكمل أوميغا-3 (EPA و DHA) المستخلص من الطحالب البحرية`, `مصادر ALA النباتية: بذور الكتان المطحونة، الشيا، الجوز، زيت الكانولا والزيتون، الإدامامي`],
+          note: `حمض ALA النباتي أصعب امتصاصاً وتحويلاً؛ لذا يُنصح بمكمل الطحالب المباشر طوال الحمل.`
+        },
+        en: {
+          name: `8. Omega-3 (EPA & DHA)`,
+          target: `Algae supplement daily`,
+          role: `Vital for development of fetal brain, nervous system, and eyes.`,
+          sources: [`Vegetarian/vegan algae-based EPA & DHA supplement`, `Plant ALA foods: ground flaxseeds, chia seeds, walnuts, rapeseed/olive oil, edamame`],
+          note: `ALA is harder for the body to absorb and convert; an algae-based EPA/DHA supplement is recommended.`
+        }
+      },
+      {
+        id: 'choline',
+        category: 'food',
+        veganPriority: true,
+        ar: {
+          name: `9. الكولين (Choline)`,
+          target: `تنويع يومي في الغذاء`,
+          role: `يدعم التطور السليم لدماغ الجنين خلال الحمل.`,
+          sources: [`البيض (للنباتيات)`, `الإدامامي، البروكلي، كرنب بروكسل، البازلاء الخضراء`, `فطر شيتاكي، القرنبيط، الفاصولياء البيضاء والبينتو`],
+          note: `فجوة شائعة: معظم فيتامينات الحمل المتعددة لا تحتوي على الكولين بتاتاً.`
+        },
+        en: {
+          name: `9. Choline`,
+          target: `Daily food focus`,
+          role: `Important for baby's brain health during pregnancy.`,
+          sources: [`Eggs (if vegetarian)`, `Edamame, broccoli, Brussels sprouts, green peas`, `Shiitake mushrooms, cauliflower, navy beans, pinto beans`],
+          note: `Important Gap: Most pregnancy multivitamins do not contain choline.`
+        }
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        answer: false,
+        ar: {
+          statement: `معظم بدائل الأجبان النباتية (Vegan Cheese) تمد الحامل بنفس كمية البروتين الموجودة في الجبن العادي.`,
+          explanation: `خرافة: توضح إرشادات HSE أن معظم بدائل الأجبان النباتية لا تحتوي على البروتين. يُنصح بالاعتماد على حليب الصويا المدعم، التوفو، التمبيه، والبقوليات أو المكسرات.`
+        },
+        en: {
+          statement: `Most vegan cheese alternatives provide the same protein content as dairy cheese.`,
+          explanation: `Myth: HSE guidance explicitly notes that most plant-based cheese alternatives do not contain protein. Rely on fortified soya milk, tofu, tempeh, pulses, or nuts/seeds instead.`
+        }
+      },
+      {
+        id: `q2`,
+        answer: false,
+        ar: {
+          statement: `قرص الفيتامينات المتعددة للحوامل يغطي كامل الاحتياج اليومي من فيتامين د3، وفيتامين ب12 للفيغان، والكولين.`,
+          explanation: `خرافة: معظم الفيتامينات المتعددة تحتوي 10 مكغ (400 وحدة) فقط من فيتامين د بدلاً من 15 مكغ (600 وحدة)، وتفتقر إلى الكولين، كما تحتاج الحامل الفيغان لمكمل 10 مكغ ب12 إضافي.`
+        },
+        en: {
+          statement: `A standard pregnancy multivitamin covers 100% of daily Vitamin D3, vegan Vitamin B12, and Choline needs.`,
+          explanation: `Myth: Most multivitamins provide only 10 mcg (400 IU) Vitamin D instead of 15 mcg (600 IU), omit Choline entirely, and vegans still usually need a dedicated 10 mcg B12 supplement.`
+        }
+      },
+      {
+        id: `q3`,
+        answer: true,
+        ar: {
+          statement: `شرب الشاي أو القهوة مع وجبة عدس أو سبانخ يقلل امتصاص الحديد النباتي، بينما تناوله مع فيتامين C يرفع الامتصاص.`,
+          explanation: `حقيقة: الحديد من المصادر النباتية أصعب امتصاصاً؛ لذا يُنصح بدمجه مع الكيوي أو الفليفلة أو التوت أو البرتقال وتجنب الشاي والقهوة وقت الوجبة.`
+        },
+        en: {
+          statement: `Drinking tea or coffee with a spinach or lentil meal reduces plant iron absorption, whereas Vitamin C enhances it.`,
+          explanation: `Fact: Plant-based iron is harder to absorb. Pairing meals with kiwis, peppers, berries, or oranges boosts uptake, while tea and coffee should be avoided alongside them.`
+        }
+      },
+      {
+        id: `q4`,
+        answer: false,
+        ar: {
+          statement: `تناول الجوز وبذور الشيا يغني الحامل النباتية عن أخذ مكمل أوميغا-3 (EPA و DHA) المستخلص من الطحالب.`,
+          explanation: `خرافة: الجوز وبذور الكتان والشيا تزود الجسم بحمض ALA الذي يصعب امتصاصه وتحويله. المصادر النباتية المباشرة لـ EPA و DHA توجد فقط في مكملات الطحالب.`
+        },
+        en: {
+          statement: `Eating walnuts and chia seeds gives pregnant women enough directly absorbable EPA and DHA without an algae supplement.`,
+          explanation: `Myth: Walnuts and chia supply ALA, which is harder to absorb. Vegetarian and vegan EPA and DHA come only from algae supplements, which are recommended during pregnancy.`
+        }
+      },
+      {
+        id: `q5`,
+        answer: true,
+        ar: {
+          statement: `الحامل التي خضعت سابقاً لجراحة سمنة أو الحامل بتوأم تحتاج إلى زيادة حصص الكالسيوم إلى 3–5 حصص يومياً.`,
+          explanation: `حقيقة: توصي إرشادات HSE برفع حصص الأغذية الغنية بالكالسيوم من 2–3 حصص إلى 3–5 حصص يومياً للتوأم والمراهقات ومن خضعن لجراحات السمنة، مع متابعة ب12.`
+        },
+        en: {
+          statement: `Pregnant women with a history of bariatric surgery or twin pregnancies need 3 to 5 calcium-rich servings per day.`,
+          explanation: `Fact: HSE recommends escalating calcium-rich servings from 2–3 to 3–5 daily for twin pregnancies, teenagers, and post-bariatric patients, alongside B12 monitoring.`
+        }
+      },
+      {
+        id: `q6`,
+        answer: true,
+        ar: {
+          statement: `المشورة التغذوية المنتظمة أثناء الحمل تدعم زيادة الوزن الصحية وتقلل خطر فقر الدم في أواخر الحمل والولادة المبكرة.`,
+          explanation: `حقيقة: تشير دلائل منظمة الصحة العالمية (WHO eLENA) إلى أن التثقيف والمشورة التغذوية يدعمان زيادة الوزن المثلى، ويخفضان فقر الدم، ويحسنان وزن المولود.`
+        },
+        en: {
+          statement: `Antenatal nutrition counselling supports optimal gestational weight gain, lowers late-pregnancy anaemia risk, and improves birth weight.`,
+          explanation: `Fact: WHO eLENA evidence demonstrates that nutrition education and counselling support healthy weight gain, reduce anaemia risk, and lower preterm delivery risk.`
+        }
+      }
+    ];
+
+    const PLATE_OPTIONS = {
+      veggie: [
+        { id: 'spinach', ar: `سبانخ وبروكلي`, en: `Spinach & Broccoli`, iron: 20, calc: 18, vitc: 15, prot: 5 },
+        { id: 'kale', ar: `كرنب أخضر (كيل)`, en: `Kale`, iron: 12, calc: 24, vitc: 20, prot: 4 },
+        { id: 'peppers', ar: `فليفلة ملونة`, en: `Bell Peppers`, iron: 5, calc: 4, vitc: 45, prot: 2 },
+        { id: 'kiwi_berries', ar: `كيوي وتوت وبرتقال`, en: `Kiwi, Berries & Orange`, iron: 4, calc: 6, vitc: 45, prot: 2 }
+      ],
+      protein: [
+        { id: 'tofu', ar: `توفو مُثبّت بالكالسيوم`, en: `Calcium-set Tofu`, iron: 25, calc: 30, prot: 35, diet: 'both' },
+        { id: 'lentils', ar: `عدس وحمص وفاصولياء`, en: `Lentils, Chickpeas & Beans`, iron: 28, calc: 10, prot: 30, diet: 'both' },
+        { id: 'edamame', ar: `إدامامي وتمبيه`, en: `Edamame & Tempeh`, iron: 22, calc: 15, prot: 35, diet: 'both' },
+        { id: 'eggs_dairy', ar: `بيض ولبن زبادي (نباتي)`, en: `Eggs & Yogurt (Vegetarian)`, iron: 14, calc: 30, prot: 35, diet: 'vegetarian' }
+      ],
+      carbFat: [
+        { id: 'wholemeal', ar: `خبز قمح كامل / حبوب مدعمة`, en: `Wholemeal Bread / Fortified Cereal`, iron: 22, calc: 12, prot: 12, ala: 5 },
+        { id: 'soya_milk', ar: `حليب صويا غير محلى مدعم`, en: `Fortified Unsweetened Soya Milk`, iron: 5, calc: 32, prot: 18, ala: 5 },
+        { id: 'tahini', ar: `طحينة وبذور سمسم`, en: `Tahini & Sesame Seeds`, iron: 14, calc: 24, prot: 10, ala: 10 },
+        { id: 'walnuts_flax', ar: `جوز وبذور كتان وشيا`, en: `Walnuts, Flax & Chia Seeds`, iron: 10, calc: 10, prot: 10, ala: 45 }
+      ]
+    };
+
+    const TEACHBACK_DATA = [
+      {
+        id: 'tb1',
+        ar: {
+          topic: `1. تعزيز امتصاص الحديد وتجنب الشاي والقهوة`,
+          avoid: `هل فهمتِ كيفية أخذ الحديد؟ لا تشربي الشاي معه، واضح؟`,
+          good: `أحب أن أتأكد أنني شرحت الفكرة بوضوح: ما هو المشروب أو الفاكهة التي ستتناولينها مع وجبة العدس أو حبة الحديد في المنزل، وما الذي ستؤجلينه لساعتين؟`,
+          check: `تذكر المريضة تناول الكيوي أو البرتقال أو الفليفلة مع الوجبة، وتأجيل الشاي أو القهوة.`
+        },
+        en: {
+          topic: `1. Iron Absorption & Tea/Coffee Timing`,
+          avoid: `Did you understand how to take your iron? Don't drink tea with it, okay?`,
+          good: `I want to be sure I explained this clearly. At home, what fruit or snack will you pair with your lentils or iron pill, and which drinks will you wait 1–2 hours to have?`,
+          check: `Patient identifies Vitamin C sources (kiwi, orange, peppers) and delaying tea or coffee.`
+        }
+      },
+      {
+        id: 'tb2',
+        ar: {
+          topic: `2. فجوات الفيتامينات المتعددة (ب12، د3، الكولين)`,
+          avoid: `الفيتامين المتعدد يكفي غالباً، فقط اقرئي النشرة في المنزل.`,
+          good: `لتفادي أي نقص خفي: أخبريني بكلماتك ما المكملات الإضافية التي نحتاج لمتابعتها بجانب الفيتامين المتعدد لأنكِ تتبعين نظاماً نباتياً صرفاً؟`,
+          check: `تحدد الحاجة لـ 10 مكغ ب12 يومياً، وبلوغ 15 مكغ (600 وحدة) فيتامين د3، وتضمين أغذية غنية بالكولين.`
+        },
+        en: {
+          topic: `2. Multivitamin Gaps (Vegan B12, D3, Choline)`,
+          avoid: `Your prenatal multivitamin covers most things, just read the label at home.`,
+          good: `Just so I know we covered everything together: in your own words, which nutrients need extra attention alongside your prenatal multivitamin?`,
+          check: `Patient names 10 mcg B12 daily (if vegan), checking for 15 mcg (600 IU) Vitamin D3, and food sources of choline.`
+        }
+      },
+      {
+        id: 'tb3',
+        ar: {
+          topic: `3. التعامل مع إمساك مكمل الحديد`,
+          avoid: `مكملات الحديد تسبب الإمساك دائماً، تحمّلي ذلك من أجل الجنين.`,
+          good: `مكمل الحديد قد يبطئ حركة الأمعاء أحياناً؛ ما الخطوتان اليوميتان اللتان يمكنك فعلهما بالغذاء والماء لتقليل الإمساك براحة؟`,
+          check: `تذكر زيادة الألياف الغذائية وشرب كميات كافية من السوائل يومياً.`
+        },
+        en: {
+          topic: `3. Preventing Iron-Supplement Constipation`,
+          avoid: `Iron pills always cause constipation, you just have to tolerate it.`,
+          good: `Iron tablets can sometimes cause constipation. What two daily habits with food and drinks can help keep you comfortable while taking it?`,
+          check: `Patient mentions increasing dietary fibre and drinking plenty of fluids.`
+        }
+      },
+      {
+        id: 'tb4',
+        ar: {
+          topic: `4. سكري الحمل وأدوية الغدة الدرقية`,
+          avoid: `توقفي عن كل الفواكه والمكملات حتى يراجع الطبيب ملفك.`,
+          good: `ما هي الملاحظة المهمة حول الفواكه المجففة عند ارتفاع السكر، ولماذا نبلغ الطبيب عن دواء الغدة الدرقية قبل اختيار مكمل اليود؟`,
+          check: `توضح تقليل الفواكه المجففة في سكري الحمل وإبلاغ الطبيب/القابلة عن أدوية الغدة الدرقية.`
+        },
+        en: {
+          topic: `4. Gestational Diabetes & Thyroid Medication`,
+          avoid: `Stop eating dried fruit and check your supplements whenever you see the doctor.`,
+          good: `Can you share in your own words why we limit dried apricots and figs if blood sugar is high, and why we inform your doctor about thyroid medicine?`,
+          check: `Patient explains limiting dried fruit in gestational diabetes and coordinating iodine with thyroid therapy.`
+        }
+      }
+    ];
+
+    const REFERRAL_DATA = {
+      ar: [
+        { condition: `فقر الدم بعوز الحديد`, trigger: `انخفاض الهيموغلوبين أو التعب والشحوب السريري`, action: `إحالة للطبيب لتحديد جرعة مكمل الحديد وتوقيته + تثقيف بفيتامين C ومنع الشاي/القهوة + رفع الألياف والسوائل.` },
+        { condition: `انخفاض فيتامين ب12`, trigger: `مستوى ب12 منخفض قبل الحمل أو نباتية صرف دون مكمل`, action: `وصف 10 مكغ يومياً مع أطعمة مدعمة + تقييم الحاجة لحقن ب12 كل 3 أشهر عبر الطبيب.` },
+        { condition: `تاريخ جراحة السمنة`, trigger: `تكميم أو تحويل مسار سابق لإنقاص الوزن`, action: `رفع الكالسيوم إلى 3–5 حصص يومياً + تقييم حقن ب12 كل 3 أشهر + إحالة لأخصائية تغذية علاجية.` },
+        { condition: `استخدام أدوية الغدة الدرقية`, trigger: `علاج مستمر للدرقية أثناء الحمل`, action: `إبلاغ طبيب التوليد والقابلة لتنسيق جرعة الدواء مع حاجة اليود (120–150 مكغ).` },
+        { condition: `سكري الحمل`, trigger: `اختبار تحمل الجلوكوز إيجابي أو متابعة سكر مرتفع`, action: `تعديل مصادر الكالسيوم والحديد بالحد من الفواكه المجففة والتركيز على التوفو والخضار الورقية وحليب الصويا غير المحلى.` },
+        { condition: `الحمل بتوأم أو حمل المراهقات`, trigger: `حمل متعدد الأجنة أو عمر الأم أقل من 20 عاماً`, action: `رفع الكالسيوم إلى 3–5 حصص يومياً + تكثيف زيارات المتابعة التغذوية والوزن.` }
+      ],
+      en: [
+        { condition: `Iron-Deficiency Anaemia`, trigger: `Low haemoglobin or clinical fatigue/pallor`, action: `Refer to GP/obstetrician for iron dose & timing + Vitamin C pairing + avoid tea/coffee + increase fibre & fluids.` },
+        { condition: `Low Vitamin B12`, trigger: `Pre-pregnancy deficiency or unsupplemented vegan diet`, action: `Start 10 mcg daily B12 + fortified foods + assess need for 3-monthly B12 injections.` },
+        { condition: `History of Bariatric Surgery`, trigger: `Prior weight-loss surgery`, action: `Increase calcium to 3–5 servings/day + evaluate 3-monthly B12 injections + dietitian referral.` },
+        { condition: `Thyroid Medication`, trigger: `Active thyroid therapy in pregnancy`, action: `Inform obstetrician and midwife to align iodine (120–150 mcg) and medication regimen.` },
+        { condition: `Gestational Diabetes`, trigger: `Diagnosed or suspected gestational diabetes`, action: `Limit dried fruits (apricots, figs, prunes); prioritize calcium-set tofu, dark leafy greens, and unsweetened fortified soya milk.` },
+        { condition: `Twin or Teenage Pregnancy`, trigger: `Multiple gestation or maternal age under 20`, action: `Escalate calcium intake to 3–5 servings/day + closer antenatal weight and nutrition follow-up.` }
+      ]
+    };
+
+    const EVAL_CRITERIA = [
+      {
+        id: 'c1',
+        ar: { title: `1. لغة مبسطة وجرعات يومية واضحة (AHRQ Tools 4 & 11)`, desc: `خلو المحتوى من المصطلحات المعقدة وتحديد الجرعات بدقة (400 مكغ فوليك، 15 مكغ د3، 10 مكغ ب12، 120–150 مكغ يود، 1500 ملغ كالسيوم).` },
+        en: { title: `1. Plain Language & Explicit Daily Dosages (AHRQ Tools 4 & 11)`, desc: `Jargon-free phrasing with clear numeric dosages (400 mcg folic acid, 15 mcg D3, 10 mcg B12, 120–150 mcg iodine, 1,500 mg calcium).` }
+      },
+      {
+        id: 'c2',
+        ar: { title: `2. التحقق من الفهم بأسلوب إعادة الشرح غير المُحرج (AHRQ Tool 5)`, desc: `تضمين سيناريوهات عملية تضع مسؤولية الوضوح على الممرضة وليس المريضة.` },
+        en: { title: `2. Non-Shaming Teach-Back Verification (AHRQ Tool 5)`, desc: `Practical nursing prompts that place clarity responsibility on the clinician, not the patient.` }
+      },
+      {
+        id: 'c3',
+        ar: { title: `3. الملاءمة العملية لسير عمل عيادة الحوامل (AHRQ Tool 12)`, desc: `استخدام القائمة التفاعلية وصمّم طبقك خلال دقائق معدودة داخل الزيارة الروتينية.` },
+        en: { title: `3. Practical Workflow Fit in Routine Antenatal Visits (AHRQ Tool 12)`, desc: `Checklist and visual plate builder integrate smoothly within short routine clinic encounters.` }
+      },
+      {
+        id: 'c4',
+        ar: { title: `4. آلية جمع تغذية راجعة من المريضة (AHRQ Tool 17)`, desc: `توفر ركن مخصص لاستفسارات المريضة وتقييم مدى وضوح الخطة الغذائية لها.` },
+        en: { title: `4. Patient Feedback & Inquiry Channel (AHRQ Tool 17)`, desc: `Dedicated patient portal allowing questions, comprehension checks, and direct clinician follow-up requests.` }
+      },
+      {
+        id: 'c5',
+        ar: { title: `5. محفزات إحالة واضحة ومتوافقة مع HSE و WHO (AHRQ Tools 6 & 21)`, desc: `ربط فقر الدم، ب12، جراحات السمنة، الدرقية، سكري الحمل، والتوأم بمسار إحالة فوري.` },
+        en: { title: `5. Clear Referral Triggers Aligned with HSE & WHO (AHRQ Tools 6 & 21)`, desc: `Explicit escalation rules for anaemia, B12, bariatric history, thyroid therapy, gestational diabetes, and twins/teens.` }
+      }
+    ];
+
+    const REFERENCES_DATA = {
+      ar: [
+        { org: `هيئة الخدمات الصحية الأيرلندية (HSE)`, doc: `الأنظمة الغذائية النباتية والنباتية الصرف أثناء الحمل (Vegetarian and vegan diets in pregnancy) — آخر مراجعة: 26 يونيو 2025.` },
+        { org: `منظمة الصحة العالمية (WHO)`, doc: `المكتبة الإلكترونية للأدلة الخاصة بالإجراءات التغذوية (eLENA): المشورة التغذوية أثناء الحمل، وتوصيات رعاية ما قبل الولادة لتجربة حمل إيجابية — محدّث 9 أغسطس 2023.` },
+        { org: `وكالة أبحاث الرعاية الصحية والجودة (AHRQ)`, doc: `حقيبة الاحتياطات الشاملة لمحو الأمية الصحية، الإصدار الثالث (Health Literacy Universal Precautions Toolkit, 3rd Edition)، تحرير Cindy Brach، منشور رقم 23-0075، مارس 2024 (الأدوات 4، 5، 6، 11، 12، 17، 21).` }
+      ],
+      en: [
+        { org: `Health Service Executive (HSE)`, doc: `Vegetarian and vegan diets in pregnancy. Page last reviewed 26 June 2025.` },
+        { org: `World Health Organization (WHO)`, doc: `e-Library of Evidence for Nutrition Actions (eLENA): Nutrition counselling during pregnancy & WHO recommendations on antenatal care for a positive pregnancy experience. Updated 9 August 2023.` },
+        { org: `Agency for Healthcare Research and Quality (AHRQ)`, doc: `Health Literacy Universal Precautions Toolkit, 3rd Edition. Brach C, ed. AHRQ Publication No. 23-0075, March 2024 (Tools 4, 5, 6, 11, 12, 17, 21).` }
+      ]
+    };
+
+    const PATIENT_PROMPTS = [
+      {
+        id: 'p_meals',
+        arLabel: `أفكار وجبات نباتية غنية بالبروتين والحديد`,
+        enLabel: `Vegan protein & iron meal ideas`,
+        arAnswer: `اعتمدي على طبق يجمع العدس أو التوفو أو الحمص مع الخضار الورقية الداكنة (سبانخ أو بروكلي) وشرائح الفليفلة أو الكيوي أو البرتقال لرفع امتصاص الحديد. وتذكري أن معظم الأجبان النباتية لا تحتوي على بروتين، لذا استبدليها بحليب الصويا المدعم أو الطحينة أو زبدة المكسرات.`,
+        enAnswer: `Pair lentils, tofu, or chickpeas with dark green vegetables (spinach or broccoli) and Vitamin C foods like bell peppers, kiwi, or oranges to boost iron absorption. Note that most vegan cheeses lack protein—choose fortified soya milk, tofu, or nut butters instead.`
+      },
+      {
+        id: 'p_supps',
+        arLabel: `ما المكملات الضرورية لي كحامل نباتية صرف؟`,
+        enLabel: `Which daily supplements do I need as a vegan?`,
+        arAnswer: `المكملات الأساسية الموصى بمراجعتها مع طبيبك: حمض الفوليك (400 ميكروغرام يومياً)، فيتامين د3 (15 ميكروغرام / 600 وحدة دولية — وتأكدي أنه مناسب للنباتيين)، فيتامين ب12 (10 ميكروغرام يومياً للفيغان حتى مع الفيتامينات المتعددة)، اليود (120–150 ميكروغرام)، ومكمل أوميغا-3 (EPA و DHA) من الطحالب.`,
+        enAnswer: `Core supplements to confirm with your clinician: Folic Acid 400 mcg/day, Vitamin D3 15 mcg (600 IU)/day (verify vegan source on label), Vitamin B12 10 mcg/day for vegans (even with a multivitamin), Iodine 120–150 mcg/day, and an algae-based Omega-3 (EPA & DHA) supplement.`
+      },
+      {
+        id: 'p_constipation',
+        arLabel: `مكمل الحديد يسبب لي إمساكاً، ماذا أفعل؟`,
+        enLabel: `Iron pills give me constipation—what helps?`,
+        arAnswer: `ينصح عند تناول مكمل الحديد بزيادة الأطعمة الغنية بالألياف (كالحبوب الكاملة والبقوليات والخضار) وشرب كميات وفيرة من الماء والسوائل خلال اليوم، مع تجنب الشاي والقهوة وقت تناول الحديد وتناول فاكهة غنية بفيتامين C معه.`,
+        enAnswer: `When taking an iron supplement, increase dietary fibre (wholemeal bread, pulses, vegetables) and drink plenty of fluids daily. Avoid tea or coffee near your iron dose and pair it with Vitamin C-rich fruit.`
+      },
+      {
+        id: 'p_tea',
+        arLabel: `متى يمكنني شرب الشاي أو القهوة؟`,
+        enLabel: `When can I safely drink tea or coffee?`,
+        arAnswer: `تجنبي شرب الشاي أو القهوة مع الوجبات الخفيفة أو الرئيسية الغنية بالحديد لأنها تقلل من امتصاص الحديد النباتي. يمكنك شربها بعد ساعة إلى ساعتين من الوجبة.`,
+        enAnswer: `Avoid tea or coffee alongside iron-rich meals or snacks because they inhibit plant iron absorption. Space them 1 to 2 hours away from meals.`
+      },
+      {
+        id: 'p_gdm_thyroid',
+        arLabel: `لدي سكري حمل أو آخذ دواء للغدة الدرقية`,
+        enLabel: `I have gestational diabetes or take thyroid meds`,
+        arAnswer: `في حال سكري الحمل، قللي من الفواكه المجففة (كالمشمش والتين والقراصيا) واحصلي على الكالسيوم من التوفو وحليب الصويا غير المحلى والخضار الورقية. وإذا كنتِ تتناولين دواءً للغدة الدرقية، أبلغي طبيبك أو القابلة فوراً لتنسيق جرعة اليود والدواء.`,
+        enAnswer: `If you have gestational diabetes, limit dried fruits (apricots, figs, prunes) and get calcium from calcium-set tofu, leafy greens, and unsweetened fortified soya milk. If you take thyroid medicine, inform your doctor or midwife to coordinate iodine intake.`
+      }
+    ];
+
+    /* ===========================
+       3. STATE PERSISTENCE & INIT
+       =========================== */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn('State save skipped:', err);
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = mergeDeep(appState, saved);
+          }
+        }
+      } catch (err) {
+        console.warn('State load skipped:', err);
+      }
+
+      applyLanguageAttrs();
+      renderShell();
+      renderActiveTab();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function mergeDeep(target, source) {
+      const out = Object.assign({}, target);
+      for (const key in source) {
+        if (Object.prototype.hasOwnProperty.call(source, key)) {
+          if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
+            out[key] = mergeDeep(target[key] || {}, source[key]);
+          } else {
+            out[key] = source[key];
+          }
+        }
+      }
+      return out;
+    }
+
+    function applyLanguageAttrs() {
+      const htmlEl = document.documentElement;
+      if (htmlEl) {
+        htmlEl.lang = appState.lang;
+        htmlEl.dir = appState.lang === 'ar' ? 'rtl' : 'ltr';
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ===========================
+       4. GLOBAL SHELL & NAVIGATION
+       =========================== */
+    function toggleLanguage() {
+      appState.lang = appState.lang === 'ar' ? 'en' : 'ar';
+      applyLanguageAttrs();
+      renderShell();
+      renderActiveTab();
+      saveState();
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      renderTabNav();
+      renderActiveTab();
+      saveState();
+    }
+
+    function renderShell() {
+      const t = UI_TEXT[appState.lang];
+      const kickerEl = document.getElementById('ui-kicker');
+      const titleEl = document.getElementById('ui-title');
+      const subtitleEl = document.getElementById('ui-subtitle');
+      const langLabelEl = document.getElementById('ui-lang-label');
+      const footerEl = document.getElementById('ui-footer');
+      const stripEl = document.getElementById('care-strip');
+
+      if (kickerEl) kickerEl.textContent = t.kicker;
+      if (titleEl) titleEl.textContent = t.title;
+      if (subtitleEl) subtitleEl.textContent = t.subtitle;
+      if (langLabelEl) langLabelEl.textContent = t.langBtn;
+      if (footerEl) footerEl.textContent = t.footer;
+
+      if (stripEl) {
+        stripEl.innerHTML = `
+          <span class="care-strip-label">${t.stripLabel}</span>
+          <div class="care-cells">
+            ${t.stripSteps.map(s => `<span class="care-cell ${s.type === 'prep' ? 'is-prep' : 'is-peak'}">${s.text}</span>`).join('')}
+          </div>
+        `;
+      }
+
+      renderTabNav();
+      refreshIcons();
+    }
+
+    function renderTabNav() {
+      const t = UI_TEXT[appState.lang];
+      const navEl = document.getElementById('main-tablist');
+      if (!navEl) return;
+
+      navEl.innerHTML = t.tabs.map(tab => {
+        const selected = appState.activeTab === tab.id;
+        return `
+          <button type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-${tab.id}"
+            aria-controls="panel-${tab.id}"
+            aria-selected="${selected ? 'true' : 'false'}"
+            onclick="switchTab('${tab.id}')">
+            <i data-lucide="${tab.icon}" width="18" height="18" aria-hidden="true"></i>
+            <span>${tab.label}</span>
+          </button>
+        `;
+      }).join('');
+      refreshIcons();
+    }
+
+    function renderActiveTab() {
+      const panels = ['assessment', 'nutrients', 'quiz', 'plate', 'clinical', 'patient'];
+      panels.forEach(id => {
+        const panel = document.getElementById(`panel-${id}`);
+        if (!panel) return;
+        if (id === appState.activeTab) {
+          panel.classList.add('is-active');
+        } else {
+          panel.classList.remove('is-active');
+        }
+      });
+
+      if (appState.activeTab === 'assessment') renderAssessmentTab();
+      else if (appState.activeTab === 'nutrients') renderNutrientsTab();
+      else if (appState.activeTab === 'quiz') renderQuizTab();
+      else if (appState.activeTab === 'plate') renderPlateTab();
+      else if (appState.activeTab === 'clinical') renderClinicalTab();
+      else if (appState.activeTab === 'patient') renderPatientTab();
+
+      refreshIcons();
+    }
+
+    /* ===========================
+       5. TAB 1: NUTRITIONAL ASSESSMENT
+       =========================== */
+    function setAssessmentDiet(diet) {
+      appState.assessment.dietType = diet;
+      renderAssessmentTab();
+      saveState();
+    }
+
+    function toggleAssessmentCheck(id) {
+      appState.assessment.checks[id] = !appState.assessment.checks[id];
+      renderAssessmentTab();
+      saveState();
+    }
+
+    function toggleAssessmentFlag(id) {
+      appState.assessment.flags[id] = !appState.assessment.flags[id];
+      renderAssessmentTab();
+      saveState();
+    }
+
+    function resetAssessment(btn) {
+      const t = ASSESSMENT_DATA[appState.lang];
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = t.resetConfirm;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      Object.keys(appState.assessment.checks).forEach(k => { appState.assessment.checks[k] = false; });
+      Object.keys(appState.assessment.flags).forEach(k => { appState.assessment.flags[k] = false; });
+      renderAssessmentTab();
+      saveState();
+    }
+
+    function exportAssessmentSummary() {
+      const isAr = appState.lang === 'ar';
+      const checks = appState.assessment.checks;
+      const flags = appState.assessment.flags;
+      const doneCount = Object.values(checks).filter(Boolean).length;
+      const totalCount = Object.keys(checks).length;
+      const activeFlags = Object.keys(flags).filter(k => flags[k]);
+
+      const lines = [
+        isAr ? `ملخص التقييم التغذوي السريري للحامل النباتية` : `Clinical Maternal Vegetarian/Vegan Nutrition Assessment Summary`,
+        `====================================================`,
+        `${isAr ? 'النمط الغذائي' : 'Diet Pattern'}: ${appState.assessment.dietType.toUpperCase()}`,
+        `${isAr ? 'البنود المستوفاة' : 'Core Checks Completed'}: ${doneCount} / ${totalCount}`,
+        `${isAr ? 'مؤشرات الإحالة النشطة' : 'Active Referral Flags'}: ${activeFlags.length > 0 ? activeFlags.join(', ') : (isAr ? 'لا يوجد' : 'None')}`,
+        ``,
+        isAr ? `البنود الناقصة للمتابعة:` : `Missing Items for Follow-Up:`,
+        ...Object.keys(checks).filter(k => !checks[k]).map(k => `- ${k}`)
+      ];
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: `antenatal_nutrition_assessment.txt`
+        });
+      }
+    }
+
+    function renderAssessmentTab() {
+      const panel = document.getElementById('panel-assessment');
+      if (!panel) return;
+      const t = ASSESSMENT_DATA[appState.lang];
+      const isAr = appState.lang === 'ar';
+      const checks = appState.assessment.checks;
+      const flags = appState.assessment.flags;
+
+      const totalChecks = Object.keys(checks).length;
+      const completedChecks = Object.values(checks).filter(Boolean).length;
+      const pct = Math.round((completedChecks / totalChecks) * 100);
+      const activeFlagCount = Object.values(flags).filter(Boolean).length;
+
+      let statusText = t.statusPartial;
+      if (activeFlagCount > 0) statusText = t.statusAlert;
+      else if (completedChecks === totalChecks) statusText = t.statusComplete;
+
+      // Dynamic recommendations based on unchecked items and flags
+      const recs = [];
+      if (appState.assessment.dietType === 'vegan' && !checks.supp_b12) {
+        recs.push(isAr
+          ? `أولوية للفيغان: بدء مكمل فيتامين ب12 بجرعة 10 مكغ يومياً مع أطعمة مدعمة يومياً.`
+          : `Vegan Priority: Start 10 mcg daily Vitamin B12 supplement even if taking a prenatal multivitamin.`);
+      }
+      if (!checks.supp_vit_d) {
+        recs.push(isAr
+          ? `تأكدي من بلوغ 15 مكغ (600 وحدة دولية) فيتامين د3 يومياً (معظم الفيتامينات المتعددة تعطي 10 مكغ فقط).`
+          : `Verify 15 mcg (600 IU) Vitamin D3 daily—most pregnancy multivitamins only supply 10 mcg (400 IU).`);
+      }
+      if (!checks.iron_vit_c || !checks.avoid_tea_coffee) {
+        recs.push(isAr
+          ? `تحسين الحديد: دمج البقوليات والسبانخ مع فيتامين C وتجنب الشاي والقهوة وقت الوجبات.`
+          : `Iron Optimization: Pair pulses/leafy greens with Vitamin C foods and separate tea/coffee from meals.`);
+      }
+      if (!checks.supp_omega3) {
+        recs.push(isAr
+          ? `التوصية بمكمل أوميغا-3 (EPA و DHA) مستخلص من الطحالب لدعم دماغ وعيني الجنين.`
+          : `Recommend an algae-based EPA & DHA supplement, as plant ALA is harder to absorb.`);
+      }
+      if (flags.bariatric || flags.twins_or_teen) {
+        recs.push(isAr
+          ? `تنبيه كالسيوم: رفع الحصص الغنية بالكالسيوم إلى 3–5 حصص يومياً (الهدف 1500 ملغ).`
+          : `Calcium Escalation: Increase calcium-rich servings to 3–5 per day (target 1,500 mg/day).`);
+      }
+      if (flags.gestational_diabetes) {
+        recs.push(isAr
+          ? `تنبيه سكري الحمل: الحد من الفواكه المجففة والاعتماد على التوفو والخضار الورقية.`
+          : `Gestational Diabetes Note: Limit dried apricots/figs/prunes; use tofu & leafy greens for calcium.`);
+      }
+      if (flags.thyroid_meds) {
+        recs.push(isAr
+          ? `تنبيه الغدة الدرقية: إبلاغ الطبيب/القابلة لتنسيق جرعة الدواء مع اليود (120–150 مكغ).`
+          : `Thyroid Alert: Inform obstetrician/midwife to align thyroid medication with iodine intake.`);
+      }
+      if (flags.anaemia) {
+        recs.push(isAr
+          ? `إحالة فقر الدم: مراجعة الطبيب لجرعة الحديد مع زيادة الألياف والسوائل للوقاية من الإمساك.`
+          : `Anaemia Referral: Refer for iron therapy evaluation; advise extra fibre and fluids to prevent constipation.`);
+      }
+      if (flags.low_b12) {
+        recs.push(isAr
+          ? `إحالة ب12: تقييم الحاجة لحقن فيتامين ب12 كل 3 أشهر مع متابعة مخبرية.`
+          : `B12 Referral: Assess for 3-monthly Vitamin B12 injections.`);
+      }
+
+      panel.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2>${t.heading}</h2>
+            <p class="section-desc">${t.desc}</p>
+          </div>
+          <div class="btn-pill-group" role="group" aria-label="${t.dietLabel}">
+            <button type="button" class="pill-btn ${appState.assessment.dietType === 'vegan' ? 'is-selected' : ''}" onclick="setAssessmentDiet('vegan')">${t.dietVegan}</button>
+            <button type="button" class="pill-btn ${appState.assessment.dietType === 'vegetarian' ? 'is-selected' : ''}" onclick="setAssessmentDiet('vegetarian')">${t.dietVegetarian}</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            ${t.groups.map(grp => `
+              <h3>${grp.title}</h3>
+              <div class="check-group">
+                ${grp.items.map(item => {
+                  const checked = !!checks[item.id];
+                  return `
+                    <label class="check-item ${checked ? 'is-checked' : ''}">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAssessmentCheck('${item.id}')">
+                      <span class="check-text">
+                        <span class="check-title">${item.title}</span>
+                        <span class="check-sub">${item.sub}</span>
+                      </span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            `).join('')}
+
+            <h3>${t.flagsTitle}</h3>
+            <div class="check-group">
+              ${t.flags.map(fl => {
+                const checked = !!flags[fl.id];
+                return `
+                  <label class="check-item ${checked ? 'is-flag-checked' : ''}">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAssessmentFlag('${fl.id}')">
+                    <span class="check-text">
+                      <span class="check-title">${fl.title}</span>
+                      <span class="check-sub">${fl.sub}</span>
+                    </span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-lg);">
+            <div class="card is-leaf-highlight">
+              <span class="kicker">${t.scoreLabel}</span>
+              <div class="stat-figure">${completedChecks} / ${totalChecks} (${pct}%)</div>
+              <div class="progress-track"><div class="progress-fill" style="width: ${pct}%;"></div></div>
+              <p style="margin: var(--space-sm) 0 0 0; font-weight: 700;">${statusText}</p>
+            </div>
+
+            ${activeFlagCount > 0 ? `
+              <div class="alert-card alert-error">
+                <strong>${isAr ? `تم تفعيل ${activeFlagCount} من محفزات الإحالة السريرية` : `${activeFlagCount} Clinical Referral Flag(s) Active`}</strong>
+                <span>${isAr ? `يرجى توثيق الإحالة في السجل وإبلاغ الطبيب أو القابلة.` : `Document referral in patient record and notify obstetrician/midwife.`}</span>
+              </div>
+            ` : ''}
+
+            <div class="card">
+              <h3>${t.recsHeading}</h3>
+              ${recs.length === 0 ? `
+                <div class="alert-card alert-teal">
+                  <strong>${isAr ? `جميع التوصيات الأساسية مستوفاة` : `All Core Nutritional Targets Met`}</strong>
+                  <span>${isAr ? `استمري في تعزيز التثقيف بأسلوب إعادة الشرح والمتابعة الدورية.` : `Continue routine antenatal support using non-shaming Teach-Back.`}</span>
+                </div>
+              ` : `
+                <ul class="nutrient-sources" style="gap: var(--space-sm);">
+                  ${recs.map(r => `<li>${r}</li>`).join('')}
+                </ul>
+              `}
+              <hr class="divider">
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn btn-primary" onclick="exportAssessmentSummary()">
+                  <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+                  <span>${t.exportBtn}</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetAssessment(this)">${t.resetBtn}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===========================
+       6. TAB 2: NINE ESSENTIAL NUTRIENTS
+       =========================== */
+    function setNutrientFilter(filter) {
+      appState.nutrientsFilter = filter;
+      renderNutrientsTab();
+      saveState();
+    }
+
+    function renderNutrientsTab() {
+      const panel = document.getElementById('panel-nutrients');
+      if (!panel) return;
+      const isAr = appState.lang === 'ar';
+      const filter = appState.nutrientsFilter;
+
+      const filters = [
+        { id: 'all', ar: `الكل (9)`, en: `All (9)` },
+        { id: 'supplement', ar: `مكملات يومية`, en: `Daily Supplements` },
+        { id: 'vegan', ar: `أولوية للفيغان`, en: `Vegan Priority` },
+        { id: 'food', ar: `مصادر غذائية وتوقيت`, en: `Food & Timing` }
+      ];
+
+      const filtered = NUTRIENTS_DATA.filter(n => {
+        if (filter === 'all') return true;
+        if (filter === 'vegan') return n.veganPriority;
+        return n.category === filter;
+      });
+
+      panel.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2>${isAr ? `العناصر الغذائية التسعة الأساسية للحامل النباتية` : `Nine Essential Nutrients in Vegetarian & Vegan Pregnancy`}</h2>
+            <p class="section-desc">${isAr ? `بطاقات سريرية مركّزة توضح الجرعات اليومية المستهدفة والمصادر النباتية الموثوقة وفق إرشادات HSE.` : `Focused clinical reference cards detailing daily targets, plant-based sources, and supplementation pearls.`}</p>
+          </div>
+          <div class="btn-pill-group">
+            ${filters.map(f => `
+              <button type="button" class="pill-btn ${filter === f.id ? 'is-teal-selected' : ''}" onclick="setNutrientFilter('${f.id}')">
+                ${isAr ? f.ar : f.en}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card-loam is-leaf-highlight">
+          <strong>${isAr ? `خلاصة خط الأساس للمكملات اليومية:` : `Daily Supplementation Baseline:`}</strong>
+          <span>
+            ${isAr
+              ? `حمض الفوليك <bdi dir="ltr">400 mcg</bdi> · فيتامين د3 <bdi dir="ltr">15 mcg (600 IU)</bdi> · ب12 للفيغان <bdi dir="ltr">10 mcg</bdi> · اليود <bdi dir="ltr">120–150 mcg</bdi> · أوميغا-3 من الطحالب · الكالسيوم <bdi dir="ltr">1,500 mg</bdi> غذائياً.`
+              : `Folic Acid 400 mcg · Vitamin D3 15 mcg (600 IU) · Vegan B12 10 mcg · Iodine 120–150 mcg · Algae EPA/DHA · Calcium 1,500 mg/day.`}
+          </span>
+        </div>
+
+        <div class="card-grid">
+          ${filtered.map(n => {
+            const d = isAr ? n.ar : n.en;
+            return `
+              <article class="nutrient-card">
+                <div class="nutrient-head">
+                  <h3 style="margin: 0;">${d.name}</h3>
+                  <span class="nutrient-target">${d.target}</span>
+                </div>
+                <p style="margin: 0;">${d.role}</p>
+                <ul class="nutrient-sources">
+                  ${d.sources.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+                <div class="nutrient-note">${d.note}</div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* ===========================
+       7. TAB 3: MYTH OR FACT
+       =========================== */
+    function answerQuiz(qId, choice) {
+      appState.quizAnswers[qId] = choice;
+      renderQuizTab();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      const isAr = appState.lang === 'ar';
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = isAr ? `اضغطي مرة أخرى للتأكيد` : `Click again to confirm`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      appState.quizAnswers = {};
+      renderQuizTab();
+      saveState();
+    }
+
+    function renderQuizTab() {
+      const panel = document.getElementById('panel-quiz');
+      if (!panel) return;
+      const isAr = appState.lang === 'ar';
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      QUIZ_DATA.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.answer) correctCount++;
+      });
+
+      panel.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2>${isAr ? `حقيقة أم خرافة: تصحيح المفاهيم الشائعة` : `Myth or Fact: Evidence-Based Knowledge Check`}</h2>
+            <p class="section-desc">${isAr ? `اختبري أشهر المفاهيم التغذوية حول الحمل النباتي مع تغذية راجعة فورية مستندة إلى الأدلة.` : `Interactive misconception check with instant HSE and WHO evidence-based explanations.`}</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="badge badge-green">${isAr ? `النتيجة: ${correctCount} / ${QUIZ_DATA.length} (${answeredCount} مجاب)` : `Score: ${correctCount} / ${QUIZ_DATA.length} (${answeredCount} answered)`}</span>
+            <button type="button" class="btn btn-secondary" onclick="resetQuiz(this)">${isAr ? `إعادة الاختبار` : `Reset Quiz`}</button>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          ${QUIZ_DATA.map((q, idx) => {
+            const d = isAr ? q.ar : q.en;
+            const hasAnswered = Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id);
+            const userChoice = appState.quizAnswers[q.id];
+            const isCorrect = hasAnswered && userChoice === q.answer;
+            return `
+              <article class="quiz-card">
+                <div>
+                  <span class="kicker">${isAr ? `السؤال ${idx + 1}` : `Question ${idx + 1}`}</span>
+                  <h3 style="margin: 0;">${d.statement}</h3>
+                </div>
+                <div class="quiz-actions">
+                  <button type="button"
+                    class="btn ${hasAnswered && userChoice === true ? 'btn-primary' : 'btn-secondary'}"
+                    onclick="answerQuiz('${q.id}', true)">
+                    ${isAr ? `حقيقة` : `Fact`}
+                  </button>
+                  <button type="button"
+                    class="btn ${hasAnswered && userChoice === false ? 'btn-teal' : 'btn-secondary'}"
+                    onclick="answerQuiz('${q.id}', false)">
+                    ${isAr ? `خرافة` : `Myth`}
+                  </button>
+                </div>
+                ${hasAnswered ? `
+                  <div class="quiz-feedback ${isCorrect ? 'is-correct' : 'is-wrong'}">
+                    <strong>${isCorrect ? (isAr ? `إجابة صحيحة` : `Correct`) : (isAr ? `تحتاج تصحيحاً` : `Review Needed`)}</strong>
+                    <span>${d.explanation}</span>
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* ===========================
+       8. TAB 4: BUILD YOUR PLATE
+       =========================== */
+    function setPlatePreset(preset) {
+      appState.plate.preset = preset;
+      if (preset === 'vegan') {
+        appState.plate.protein = ['tofu', 'lentils'];
+      } else {
+        appState.plate.protein = ['eggs_dairy', 'lentils'];
+      }
+      renderPlateTab();
+      saveState();
+    }
+
+    function togglePlateItem(group, itemId) {
+      const list = appState.plate[group];
+      const idx = list.indexOf(itemId);
+      if (idx >= 0) {
+        if (list.length > 1) list.splice(idx, 1);
+      } else {
+        list.push(itemId);
+      }
+      renderPlateTab();
+      saveState();
+    }
+
+    function setPlateDrink(drink) {
+      appState.plate.drink = drink;
+      renderPlateTab();
+      saveState();
+    }
+
+    function renderPlateTab() {
+      const panel = document.getElementById('panel-plate');
+      if (!panel) return;
+      const isAr = appState.lang === 'ar';
+      const p = appState.plate;
+
+      const availableProteins = PLATE_OPTIONS.protein.filter(item => p.preset === 'vegetarian' || item.diet === 'both');
+
+      // Compute nutrient synergy meters
+      let ironScore = 0, calcScore = 0, protScore = 0, vitCScore = 0, alaScore = 0;
+      p.veggie.forEach(id => {
+        const it = PLATE_OPTIONS.veggie.find(x => x.id === id);
+        if (it) { ironScore += it.iron; calcScore += it.calc; vitCScore += it.vitc; protScore += it.prot; }
+      });
+      p.protein.forEach(id => {
+        const it = PLATE_OPTIONS.protein.find(x => x.id === id);
+        if (it) { ironScore += it.iron; calcScore += it.calc; protScore += it.prot; }
+      });
+      p.carbFat.forEach(id => {
+        const it = PLATE_OPTIONS.carbFat.find(x => x.id === id);
+        if (it) { ironScore += it.iron; calcScore += it.calc; protScore += it.prot; alaScore += it.ala; }
+      });
+
+      const teaPenalty = p.drink === 'tea_coffee';
+      if (p.drink === 'water_citrus') vitCScore += 25;
+      const effectiveIron = teaPenalty ? Math.max(15, Math.round(ironScore * 0.45)) : Math.min(100, ironScore + Math.round(vitCScore * 0.4));
+
+      const protPct = Math.min(100, protScore);
+      const calcPct = Math.min(100, calcScore);
+      const ironPct = Math.min(100, effectiveIron);
+      const alaPct = Math.min(100, alaScore + 25);
+
+      const veggieLabels = p.veggie.map(id => {
+        const f = PLATE_OPTIONS.veggie.find(x => x.id === id);
+        return f ? (isAr ? f.ar : f.en) : '';
+      }).join(' + ');
+
+      const proteinLabels = p.protein.map(id => {
+        const f = PLATE_OPTIONS.protein.find(x => x.id === id);
+        return f ? (isAr ? f.ar : f.en) : '';
+      }).join(' + ');
+
+      const carbLabels = p.carbFat.map(id => {
+        const f = PLATE_OPTIONS.carbFat.find(x => x.id === id);
+        return f ? (isAr ? f.ar : f.en) : '';
+      }).join(' + ');
+
+      panel.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2>${isAr ? `صمّم طبقك المتوازن للحامل النباتية` : `Build Your Balanced Pregnancy Plate`}</h2>
+            <p class="section-desc">${isAr ? `توزيع مرئي عملي: نصف الطبق خضار داكنة وفيتامين C، ربعه بروتين وحديد، وربعه خبز قمح كامل مع معززات الكالسيوم وأوميغا-3.` : `Visual meal planner: 1/2 dark greens + Vitamin C, 1/4 protein & iron staples, and 1/4 wholemeal grains + calcium & healthy fats.`}</p>
+          </div>
+          <div class="btn-pill-group">
+            <button type="button" class="pill-btn ${p.preset === 'vegan' ? 'is-selected' : ''}" onclick="setPlatePreset('vegan')">${isAr ? `طبق نباتي صرف (فيغان)` : `Vegan Plate`}</button>
+            <button type="button" class="pill-btn ${p.preset === 'vegetarian' ? 'is-selected' : ''}" onclick="setPlatePreset('vegetarian')">${isAr ? `طبق نباتي (مع بيض وألبان)` : `Vegetarian Plate`}</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card plate-visual-wrap">
+            <svg class="plate-svg" viewBox="0 0 360 360" role="img" aria-label="${isAr ? 'نموذج طبق الحامل النباتية التفاعلي' : 'Interactive Balanced Plate Diagram'}">
+              <!-- Outer rim -->
+              <circle cx="180" cy="180" r="168" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="4"></circle>
+              <!-- Left/Top Half: 1/2 Greens + Vitamin C -->
+              <path d="M 180 180 L 180 26 A 154 154 0 0 0 180 334 Z" fill="var(--primary-container)" stroke="var(--surface-card)" stroke-width="4"></path>
+              <!-- Top-Right Quarter: 1/4 Protein & Iron -->
+              <path d="M 180 180 L 180 26 A 154 154 0 0 1 334 180 Z" fill="var(--tertiary-container)" stroke="var(--surface-card)" stroke-width="4"></path>
+              <!-- Bottom-Right Quarter: 1/4 Wholemeal + Calcium/Fats -->
+              <path d="M 180 180 L 334 180 A 154 154 0 0 1 180 334 Z" fill="var(--secondary-container)" stroke="var(--surface-card)" stroke-width="4"></path>
+
+              <!-- Text Labels inside SVG -->
+              <text x="102" y="155" text-anchor="middle" fill="var(--on-primary-container)" font-weight="700" font-size="17">1/2</text>
+              <text x="102" y="180" text-anchor="middle" fill="var(--on-primary-container)" font-weight="700" font-size="12">${isAr ? `خضار داكنة` : `Dark Greens`}</text>
+              <text x="102" y="200" text-anchor="middle" fill="var(--on-primary-container)" font-size="11">${isAr ? `+ فيتامين C` : `+ Vitamin C`}</text>
+
+              <text x="252" y="112" text-anchor="middle" fill="var(--on-tertiary-container)" font-weight="700" font-size="16">1/4</text>
+              <text x="252" y="135" text-anchor="middle" fill="var(--on-tertiary-container)" font-weight="700" font-size="12">${isAr ? `بروتين وحديد` : `Protein & Iron`}</text>
+
+              <text x="252" y="236" text-anchor="middle" fill="var(--on-secondary-container)" font-weight="700" font-size="16">1/4</text>
+              <text x="252" y="258" text-anchor="middle" fill="var(--on-secondary-container)" font-weight="700" font-size="11">${isAr ? `قمح كامل` : `Wholemeal`}</text>
+              <text x="252" y="276" text-anchor="middle" fill="var(--on-secondary-container)" font-size="10">${isAr ? `+ كالسيوم ودهون` : `+ Calcium/ALA`}</text>
+            </svg>
+
+            <div class="card-loam" style="width: 100%; display: grid; gap: var(--space-xs);">
+              <div><strong>${isAr ? `1/2 الطبق:` : `1/2 Plate:`}</strong> ${veggieLabels}</div>
+              <div><strong>${isAr ? `1/4 بروتين:` : `1/4 Protein:`}</strong> ${proteinLabels}</div>
+              <div><strong>${isAr ? `1/4 حبوب وكالسيوم:` : `1/4 Grains & Boosters:`}</strong> ${carbLabels}</div>
+            </div>
+
+            ${teaPenalty ? `
+              <div class="alert-card alert-error" style="width: 100%;">
+                <strong>${isAr ? `تحذير امتصاص الحديد:` : `Iron Absorption Warning:`}</strong>
+                <span>${isAr ? `تناول الشاي أو القهوة مع الوجبة يقلل امتصاص الحديد النباتي بشكل ملحوظ. يفضل تأجيلها لساعة إلى ساعتين بعد الأكل.` : `Tea or coffee with meals significantly reduces non-heme iron uptake. Separate by 1–2 hours.`}</span>
+              </div>
+            ` : `
+              <div class="alert-card alert-teal" style="width: 100%;">
+                <strong>${isAr ? `توقيت مثالي لامتصاص الحديد:` : `Optimal Iron Synergy:`}</strong>
+                <span>${isAr ? `الماء مع فيتامين C في الخضار والفواكه يرفع استفادة الجسم من الحديد النباتي.` : `Water paired with Vitamin C-rich foods maximizes plant iron absorption.`}</span>
+              </div>
+            `}
+          </div>
+
+          <div class="card" style="display: grid; gap: var(--space-lg);">
+            <div>
+              <h3>${isAr ? `1. نصف الطبق: خضار ورقية داكنة + فيتامين C` : `1. Half Plate: Dark Greens + Vitamin C`}</h3>
+              <div class="food-chip-grid">
+                ${PLATE_OPTIONS.veggie.map(item => {
+                  const active = p.veggie.includes(item.id);
+                  return `<button type="button" class="food-chip ${active ? 'is-active-green' : ''}" onclick="togglePlateItem('veggie', '${item.id}')">${isAr ? item.ar : item.en}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3>${isAr ? `2. ربع الطبق: مصادر البروتين والحديد` : `2. Quarter Plate: Protein & Iron Staples`}</h3>
+              <div class="food-chip-grid">
+                ${availableProteins.map(item => {
+                  const active = p.protein.includes(item.id);
+                  return `<button type="button" class="food-chip ${active ? 'is-active-ochre' : ''}" onclick="togglePlateItem('protein', '${item.id}')">${isAr ? item.ar : item.en}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3>${isAr ? `3. ربع الطبق: خبز قمح كامل / مدعم + كالسيوم وأوميغا` : `3. Quarter Plate: Wholemeal Grains + Calcium & Fats`}</h3>
+              <div class="food-chip-grid">
+                ${PLATE_OPTIONS.carbFat.map(item => {
+                  const active = p.carbFat.includes(item.id);
+                  return `<button type="button" class="food-chip ${active ? 'is-active-teal' : ''}" onclick="togglePlateItem('carbFat', '${item.id}')">${isAr ? item.ar : item.en}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3>${isAr ? `4. المشروب المصاحب للوجبة` : `4. Accompanying Beverage`}</h3>
+              <div class="food-chip-grid">
+                <button type="button" class="food-chip ${p.drink === 'water_citrus' ? 'is-active-green' : ''}" onclick="setPlateDrink('water_citrus')">${isAr ? `ماء أو عصير حمضيات طبيعي` : `Water or Citrus Drink`}</button>
+                <button type="button" class="food-chip ${p.drink === 'tea_coffee' ? 'is-active-warn' : ''}" onclick="setPlateDrink('tea_coffee')">${isAr ? `شاي أو قهوة مع الوجبة` : `Tea or Coffee with Meal`}</button>
+              </div>
+            </div>
+
+            <div class="card-loam" style="display: grid; gap: var(--space-sm);">
+              <h3 style="margin: 0;">${isAr ? `مؤشر توازن العناصر في طبقك` : `Meal Nutrient Synergy Meter`}</h3>
+              <div>
+                <div style="display: flex; justify-content: space-between;"><span>${isAr ? `البروتين` : `Protein`}</span><span>${protPct}%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: ${protPct}%;"></div></div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between;"><span>${isAr ? `الحديد المتاح للامتصاص` : `Absorbable Iron`}</span><span>${ironPct}%</span></div>
+                <div class="progress-track"><div class="progress-fill is-teal" style="width: ${ironPct}%;"></div></div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between;"><span>${isAr ? `الكالسيوم` : `Calcium`}</span><span>${calcPct}%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: ${calcPct}%;"></div></div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between;"><span>${isAr ? `أوميغا-3 النباتي (ALA) — مع الحاجة لمكمل الطحالب` : `Plant ALA Omega-3 (Add Algae Supplement)`}</span><span>${alaPct}%</span></div>
+                <div class="progress-track"><div class="progress-fill is-teal" style="width: ${alaPct}%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===========================
+       9. TAB 5: TEACH-BACK, REFERRAL & EVALUATION
+       =========================== */
+    function toggleTeachBack(id) {
+      appState.teachBackRevealed[id] = !appState.teachBackRevealed[id];
+      renderClinicalTab();
+      saveState();
+    }
+
+    function toggleEvalCriterion(id) {
+      appState.evalScores[id] = !appState.evalScores[id];
+      renderClinicalTab();
+      saveState();
+    }
+
+    function updateEvalNotes(val) {
+      appState.evalNotes = val;
+      saveState();
+    }
+
+    function exportDepartmentReport() {
+      const isAr = appState.lang === 'ar';
+      const passed = Object.values(appState.evalScores).filter(Boolean).length;
+      const lines = [
+        isAr ? `تقرير تقييم جودة الأداة التمريضية (AHRQ Health Literacy)` : `Nursing Tool Quality & Usability Audit (AHRQ Health Literacy)`,
+        `==============================================================`,
+        `${isAr ? 'المعايير المستوفاة' : 'Criteria Met'}: ${passed} / 5`,
+        ``,
+        ...EVAL_CRITERIA.map(c => {
+          const title = isAr ? c.ar.title : c.en.title;
+          const ok = appState.evalScores[c.id] ? '[PASS]' : '[NEEDS REVIEW]';
+          return `${ok} ${title}`;
+        }),
+        ``,
+        `${isAr ? 'ملاحظات رئيسة القسم' : 'Department Head Notes'}: ${appState.evalNotes || (isAr ? 'لا توجد ملاحظات إضافية' : 'None')}`
+      ];
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join('\n'),
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: `nursing_department_evaluation.txt`
+        });
+      }
+    }
+
+    function renderClinicalTab() {
+      const panel = document.getElementById('panel-clinical');
+      if (!panel) return;
+      const isAr = appState.lang === 'ar';
+      const refs = REFERRAL_DATA[appState.lang];
+      const bib = REFERENCES_DATA[appState.lang];
+      const evalPassed = Object.values(appState.evalScores).filter(Boolean).length;
+
+      panel.innerHTML = `
+        <!-- (a) AHRQ Tool 5 Teach-Back -->
+        <div class="section-head">
+          <div>
+            <h2>${isAr ? `أ. سيناريوهات إعادة الشرح غير المُحرجة (AHRQ Tool 5)` : `A. Non-Shaming Teach-Back Clinical Scenarios (AHRQ Tool 5)`}</h2>
+            <p class="section-desc">${isAr ? `تتحمل الممرضة مسؤولية وضوح الشرح دون وضع المريضة في موضع اختبار؛ اضغطي على كل سيناريو لمقارنة الصياغة.` : `Places responsibility for clear communication on the clinician rather than testing the patient.`}</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          ${TEACHBACK_DATA.map(tb => {
+            const d = isAr ? tb.ar : tb.en;
+            const revealed = !!appState.teachBackRevealed[tb.id];
+            return `
+              <article class="card is-interactive" style="display: grid; gap: var(--space-sm);">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                  <h3 style="margin: 0;">${d.topic}</h3>
+                  <button type="button" class="btn btn-secondary" onclick="toggleTeachBack('${tb.id}')">
+                    ${revealed ? (isAr ? `إخفاء الصياغة` : `Hide`) : (isAr ? `عرض الصياغة` : `Reveal`)}
+                  </button>
+                </div>
+                <div class="alert-card alert-error">
+                  <strong>${isAr ? `صياغة يُنصح بتجنبها:` : `Avoid Closed/Shaming Question:`}</strong>
+                  <span>${d.avoid}</span>
+                </div>
+                ${revealed ? `
+                  <div class="alert-card alert-teal">
+                    <strong>${isAr ? `صياغة إعادة الشرح الموصى بها (Tool 5):` : `Recommended Teach-Back Phrasing:`}</strong>
+                    <span>${d.good}</span>
+                  </div>
+                  <div class="card-loam" style="padding: var(--space-sm) var(--space-md);">
+                    <strong>${isAr ? `مؤشر الفهم المستهدف:` : `Expected Confirmation:`}</strong> ${d.check}
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+
+        <hr class="divider">
+
+        <!-- (b) Nursing Follow-up & Referral Guide -->
+        <div>
+          <h2>${isAr ? `ب. دليل المتابعة السريرية والإحالة (HSE & WHO & AHRQ Tools 6 & 21)` : `B. Nursing Follow-Up & Clinical Referral Guide (HSE, WHO & AHRQ Tools 6 & 21)`}</h2>
+          <p class="section-desc" style="margin-bottom: var(--space-md);">${isAr ? `بروتوكول واضح لتحديد الحالات التي تستدعي إحالة فورية أو تعديلاً غذائياً ودوائياً.` : `Clear clinical escalation triggers for high-risk maternal dietary and medical scenarios.`}</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${isAr ? `الحالة السريرية` : `Clinical Condition`}</th>
+                  <th>${isAr ? `مؤشر الاشتباه / الفحص` : `Assessment Trigger`}</th>
+                  <th>${isAr ? `الإجراء التمريضي ومسار الإحالة` : `Nursing Action & Referral Pathway`}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${refs.map(r => `
+                  <tr>
+                    <td><strong>${r.condition}</strong></td>
+                    <td>${r.trigger}</td>
+                    <td>${r.action}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- (c) Product Evaluation & Usability Criteria -->
+        <div class="split-grid">
+          <div class="card">
+            <h2>${isAr ? `ج. معايير تقييم جودة الأداة وسهولة استخدامها (AHRQ)` : `C. Product Evaluation & Usability Criteria (AHRQ)`}</h2>
+            <p class="section-desc" style="margin-bottom: var(--space-md);">${isAr ? `قائمة تدقيق مخصصة لتقييم رئاسة قسم التمريض لجاهزية الدليل للاستخدام السريري.` : `Departmental review scorecard aligned with AHRQ Health Literacy Universal Precautions.`}</p>
+            <div class="check-group">
+              ${EVAL_CRITERIA.map(c => {
+                const d = isAr ? c.ar : c.en;
+                const ok = !!appState.evalScores[c.id];
+                return `
+                  <label class="check-item ${ok ? 'is-checked' : ''}">
+                    <input type="checkbox" ${ok ? 'checked' : ''} onchange="toggleEvalCriterion('${c.id}')">
+                    <span class="check-text">
+                      <span class="check-title">${d.title}</span>
+                      <span class="check-sub">${d.desc}</span>
+                    </span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="card-loam" style="display: grid; gap: var(--space-md);">
+            <div class="card is-leaf-highlight">
+              <span class="kicker">${isAr ? `جاهزية الاعتماد السريري` : `Clinical Readiness Score`}</span>
+              <div class="stat-figure">${evalPassed} / 5</div>
+              <p style="margin: var(--space-xs) 0 0 0;">${evalPassed === 5 ? (isAr ? `مستوفي لجميع معايير محو الأمية الصحية (AHRQ)` : `Meets all 5 AHRQ Health Literacy criteria`) : (isAr ? `يرجى مراجعة البنود غير المحددة` : `Review unchecked items`)}</p>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="eval-notes-input">${isAr ? `ملاحظات رئيسة قسم التمريض:` : `Head of Nursing Department Notes:`}</label>
+              <textarea id="eval-notes-input" class="textarea-input" oninput="updateEvalNotes(this.value)">${escapeHtml(appState.evalNotes)}</textarea>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="exportDepartmentReport()">
+              <i data-lucide="file-text" width="18" height="18" aria-hidden="true"></i>
+              <span>${isAr ? `تصدير تقرير التقييم (.txt)` : `Export Evaluation Report (.txt)`}</span>
+            </button>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- (d) Official References -->
+        <div class="card">
+          <h2>${isAr ? `د. المراجع العلمية المعتمدة` : `D. Official Clinical References`}</h2>
+          <ul class="nutrient-sources" style="gap: var(--space-sm);">
+            ${bib.map(b => `<li><strong>${b.org}:</strong> ${b.doc}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    /* ===========================
+       10. TAB 6: PATIENT PORTAL
+       =========================== */
+    function askQuickPrompt(promptId) {
+      const p = PATIENT_PROMPTS.find(x => x.id === promptId);
+      if (!p) return;
+      const isAr = appState.lang === 'ar';
+      appState.patientChat.push({
+        q: isAr ? p.arLabel : p.enLabel,
+        a: isAr ? p.arAnswer : p.enAnswer
+      });
+      renderPatientTab();
+      saveState();
+    }
+
+    function submitCustomQuestion(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('patient-question-input');
+      const errEl = document.getElementById('patient-qa-error');
+      if (!input) return;
+      const qText = input.value.trim();
+      const isAr = appState.lang === 'ar';
+
+      if (qText.length < 3) {
+        if (errEl) errEl.textContent = isAr ? `يرجى كتابة سؤالك التغذوي (3 أحرف على الأقل).` : `Please enter a question (at least 3 characters).`;
+        return;
+      }
+      if (errEl) errEl.textContent = '';
+
+      const lower = qText.toLowerCase();
+      let answer = '';
+      if (lower.includes('حديد') || lower.includes('شاي') || lower.includes('قهوة') || lower.includes('امساك') || lower.includes('إمساك') || lower.includes('iron') || lower.includes('tea') || lower.includes('coffee') || lower.includes('constipation')) {
+        answer = isAr
+          ? `لتحسين امتصاص الحديد النباتي (العدس، السبانخ، التوفو)، تناوليه مع مصدر لفيتامين C كالكيوي أو البرتقال أو الفليفلة، وتجنبي الشاي والقهوة مع الوجبة. وإذا سبب مكمل الحديد إمساكاً، زيدي الألياف والسوائل وتواصلي مع القابلة.`
+          : `Pair plant iron (lentils, spinach, tofu) with Vitamin C (kiwis, oranges, peppers) and avoid tea or coffee with meals. If iron tablets cause constipation, increase fibre and fluids and check with your midwife.`;
+      } else if (lower.includes('ب12') || lower.includes('b12') || lower.includes('فيتامين د') || lower.includes('vitamin d') || lower.includes('فوليك') || lower.includes('folic') || lower.includes('مكمل') || lower.includes('supplement') || lower.includes('اوميغا') || lower.includes('أوميغا') || lower.includes('omega')) {
+        answer = isAr
+          ? `المكملات الأساسية الموصى بمراجعتها يومياً: حمض الفوليك 400 مكغ، فيتامين د3 بجرعة 15 مكغ (600 وحدة)، فيتامين ب12 بجرعة 10 مكغ للفيغان، اليود 120–150 مكغ، وأوميغا-3 (EPA/DHA) من الطحالب. كما يُنصح بتنويع مصادر الكولين الغذائية.`
+          : `Key daily targets to review with your clinician: Folic Acid 400 mcg, Vitamin D3 15 mcg (600 IU), Vegan B12 10 mcg, Iodine 120–150 mcg, and algae-based Omega-3 EPA/DHA. Remember to include choline-rich foods as multivitamins usually omit it.`;
+      } else if (lower.includes('كالسيوم') || lower.includes('جبن') || lower.includes('حليب') || lower.includes('بروتين') || lower.includes('calcium') || lower.includes('cheese') || lower.includes('protein')) {
+        answer = isAr
+          ? `الهدف اليومي للكالسيوم 1500 ملغ (2–3 حصص يومياً، أو 3–5 للتوأم والمراهقات وبعد جراحة السمنة) من حليب الصويا غير المحلى المدعم والتوفو والخضار الورقية والطحينة. انتبهي أن معظم الأجبان النباتية خالية من البروتين.`
+          : `Aim for 1,500 mg calcium daily (2–3 servings, or 3–5 for twins, teens, or post-bariatric) from fortified unsweetened soya milk, calcium-set tofu, kale, and tahini. Most vegan cheeses do not contain protein.`;
+      } else if (lower.includes('سكري') || lower.includes('درقية') || lower.includes('غدة') || lower.includes('توأم') || lower.includes('تكميم') || lower.includes('diabetes') || lower.includes('thyroid') || lower.includes('bariatric') || lower.includes('twin')) {
+        answer = isAr
+          ? `هذه الحالات تستدعي متابعة مخصصة: في سكري الحمل يُقلل من الفواكه المجففة؛ مع أدوية الغدة الدرقية يُنسق اليود مع الطبيب؛ وبعد جراحات السمنة أو مع التوأم تُرفع حصص الكالسيوم إلى 3–5 حصص ويُراجع ب12.`
+          : `These conditions need personalized follow-up: limit dried fruits in gestational diabetes; notify your doctor about thyroid medication before starting iodine; and escalate calcium to 3–5 servings/day for twins or post-bariatric history.`;
+      } else {
+        answer = isAr
+          ? `احرصي على تنويع البروتين النباتي في كل وجبة (عدس، توفو، صويا مدعمة، مكسرات) مع الخضار الداكنة وفيتامين C، واستمري بالمكملات المقررة (الفوليك 400 مكغ، د3 15 مكغ، ب12 10 مكغ للفيغان، واليود). لاستشارة حالتك الفردية، أرسلي طلباً عبر النموذج المجاور.`
+          : `Focus on protein at every meal (lentils, tofu, fortified soya, nuts), dark greens paired with Vitamin C, and daily recommended supplements (Folic Acid 400 mcg, D3 15 mcg, Vegan B12 10 mcg, Iodine). Use the inquiry form beside this assistant to message your midwife or doctor.`;
+      }
+
+      appState.patientChat.push({ q: qText, a: answer });
+      input.value = '';
+      renderPatientTab();
+      saveState();
+    }
+
+    function clearPatientChat(btn) {
+      const isAr = appState.lang === 'ar';
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = isAr ? `اضغطي للتأكيد` : `Click to confirm`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      appState.patientChat = [];
+      renderPatientTab();
+      saveState();
+    }
+
+    function submitInquiryForm(event) {
+      if (event) event.preventDefault();
+      const isAr = appState.lang === 'ar';
+      const nameEl = document.getElementById('inq-name');
+      const weekEl = document.getElementById('inq-week');
+      const dietEl = document.getElementById('inq-diet');
+      const topicEl = document.getElementById('inq-topic');
+      const msgEl = document.getElementById('inq-msg');
+      const statusEl = document.getElementById('inq-status');
+
+      if (!nameEl || !weekEl || !dietEl || !topicEl || !msgEl || !statusEl) return;
+
+      const msg = msgEl.value.trim();
+      if (msg.length < 8) {
+        statusEl.innerHTML = `<div class="alert-card alert-error"><strong>${isAr ? `يرجى إكمال التفاصيل` : `More Detail Needed`}</strong><span>${isAr ? `اكتبي سؤالك أو سبب الإحالة بوضوح (8 أحرف على الأقل) ليتمكن الطبيب أو القابلة من الرد بدقة.` : `Please enter at least 8 characters describing your question or symptom.`}</span></div>`;
+        return;
+      }
+
+      const entry = {
+        id: Date.now(),
+        name: nameEl.value.trim() || (isAr ? `مريضة مسجلة` : `Registered Patient`),
+        week: weekEl.value || '16',
+        diet: dietEl.value,
+        topic: topicEl.value,
+        msg: msg,
+        date: new Date().toLocaleDateString(isAr ? 'ar-JO' : 'en-GB')
+      };
+
+      appState.patientRequests.unshift(entry);
+      msgEl.value = '';
+      renderPatientTab();
+      const refreshedStatus = document.getElementById('inq-status');
+      if (refreshedStatus) {
+        refreshedStatus.innerHTML = `<div class="alert-card alert-teal"><strong>${isAr ? `تم تسجيل طلبك وإحالتك بنجاح` : `Inquiry & Referral Request Logged`}</strong><span>${isAr ? `تم حفظ الرسالة للمراجعة السريرية من قبل القابلة والطبيب المناوب.` : `Your message has been logged for review by your midwife or obstetrician.`}</span></div>`;
+      }
+      saveState();
+    }
+
+    function renderPatientTab() {
+      const panel = document.getElementById('panel-patient');
+      if (!panel) return;
+      const isAr = appState.lang === 'ar';
+
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt('patient-heading', isAr ? `ركن المريضة: الدعم الغذائي والتواصل المباشر` : `Patient Portal: Evidence-Based Q&A & Clinician Inquiry`);
+      setTxt('patient-desc', isAr ? `مساحة هادئة ومبسطة للإجابة عن أسئلتك اليومية وإرسال استفسار أو طلب إحالة مباشرة للطبيب أو القابلة.` : `A calm, patient-friendly space for nutrition answers and direct inquiries to your midwife or doctor.`);
+      setTxt('patient-qa-title', isAr ? `أ. مساعد الأسئلة التغذوية المبني على الأدلة` : `A. Evidence-Based Nutrition Q&A Assistant`);
+      setTxt('patient-quick-kicker', isAr ? `أسئلة سريعة شائعة:` : `Quick Topics:`);
+      setTxt('patient-q-label', isAr ? `اكتبي سؤالك التغذوي هنا:` : `Ask your own nutrition question:`);
+      setTxt('patient-q-submit', isAr ? `إرسال السؤال` : `Ask Assistant`);
+      setTxt('patient-qa-note', isAr ? `ملاحظة: هذه الإرشادات للتثقيف الصحي العام ولا تغني عن تقييم فحوصات الدم الفردية مع طبيبك أو القابلة.` : `Note: General educational guidance only; always review individual lab results with your midwife or physician.`);
+      setTxt('patient-inq-title', isAr ? `ب. نموذج استفسار أو طلب إحالة للطبيب / القابلة` : `B. Doctor / Midwife Inquiry & Referral Form`);
+      setTxt('lbl-inq-name', isAr ? `الاسم أو الأحرف الأولى (اختياري):` : `Name or Initials (Optional):`);
+      setTxt('lbl-inq-week', isAr ? `أسبوع الحمل:` : `Gestational Week:`);
+      setTxt('lbl-inq-diet', isAr ? `النمط الغذائي:` : `Diet Pattern:`);
+      setTxt('lbl-inq-topic', isAr ? `موضوع الاستفسار / الإحالة:` : `Inquiry / Referral Topic:`);
+      setTxt('lbl-inq-msg', isAr ? `تفاصيل الاستفسار أو الأعراض:` : `Your Question or Symptoms:`);
+      setTxt('btn-inq-submit', isAr ? `إرسال الطلب للفريق السريري` : `Submit Inquiry to Care Team`);
+
+      const chipsEl = document.getElementById('patient-quick-chips');
+      if (chipsEl) {
+        chipsEl.innerHTML = PATIENT_PROMPTS.map(p => `
+          <button type="button" class="food-chip" onclick="askQuickPrompt('${p.id}')">${isAr ? p.arLabel : p.enLabel}</button>
+        `).join('');
+      }
+
+      const chatBoxEl = document.getElementById('patient-chat-box');
+      if (chatBoxEl) {
+        chatBoxEl.innerHTML = appState.patientChat.length === 0 ? `
+          <div class="chat-bubble is-assistant">
+            <strong>${isAr ? `أهلاً بكِ في ركن المريضة` : `Welcome to Your Nutrition Assistant`}</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">${isAr ? `اختاري أحد الأسئلة الجاهزة أعلاه أو اكتبي سؤالك حول الوجبات أو المكملات أو الأعراض.` : `Select a quick topic above or type your own question about meals, supplements, or symptoms.`}</p>
+          </div>
+        ` : appState.patientChat.map(item => `
+          <div class="chat-bubble is-user"><strong>${escapeHtml(item.q)}</strong></div>
+          <div class="chat-bubble is-assistant">${escapeHtml(item.a)}</div>
+        `).join('');
+      }
+
+      const clearBtn = document.getElementById('patient-q-clear');
+      if (clearBtn) {
+        clearBtn.style.display = appState.patientChat.length > 0 ? 'inline-flex' : 'none';
+        if (clearBtn.dataset.armed !== 'true') {
+          clearBtn.textContent = isAr ? `مسح المحادثة` : `Clear Chat`;
+        }
+      }
+
+      const dietSel = document.getElementById('inq-diet');
+      if (dietSel) {
+        const prevDiet = dietSel.value || 'vegan';
+        dietSel.innerHTML = `
+          <option value="vegan">${isAr ? `نباتي صرف (فيغان)` : `Vegan`}</option>
+          <option value="vegetarian">${isAr ? `نباتي (مع بيض وألبان)` : `Vegetarian`}</option>
+        `;
+        dietSel.value = prevDiet;
+      }
+
+      const topicSel = document.getElementById('inq-topic');
+      if (topicSel) {
+        const prevTopic = topicSel.value || 'supplements';
+        topicSel.innerHTML = `
+          <option value="supplements">${isAr ? `مراجعة جرعات المكملات (ب12، د3، الحديد)` : `Supplement Dosages (B12, D3, Iron)`}</option>
+          <option value="anaemia_constipation">${isAr ? `أعراض فقر الدم أو إمساك الحديد` : `Anaemia Symptoms or Iron Constipation`}</option>
+          <option value="thyroid_gdm">${isAr ? `أدوية الغدة الدرقية أو سكري الحمل` : `Thyroid Medication or Gestational Diabetes`}</option>
+          <option value="bariatric_twins">${isAr ? `تاريخ جراحة سمنة أو حمل بتوأم` : `Bariatric History or Twin Pregnancy`}</option>
+          <option value="meal_plan">${isAr ? `تخطيط الوجبات اليومية` : `Daily Meal Planning`}</option>
+        `;
+        topicSel.value = prevTopic;
+      }
+
+      const reqWrap = document.getElementById('patient-requests-wrap');
+      if (reqWrap) {
+        reqWrap.innerHTML = appState.patientRequests.length > 0 ? `
+          <span class="kicker">${isAr ? `سجل الطلبات المرسلة (${appState.patientRequests.length}):` : `Logged Inquiries (${appState.patientRequests.length}):`}</span>
+          ${appState.patientRequests.slice(0, 4).map(req => `
+            <div class="card" style="padding: var(--space-sm) var(--space-md);">
+              <div style="display: flex; justify-content: space-between; gap: var(--space-sm); font-size: 0.85rem;">
+                <strong>${escapeHtml(req.name)} · ${isAr ? `الأسبوع ${req.week}` : `Week ${req.week}`}</strong>
+                <span class="badge badge-ochre">${req.date}</span>
+              </div>
+              <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">${escapeHtml(req.msg)}</p>
+            </div>
+          `).join('')}
+        ` : '';
+      }
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
